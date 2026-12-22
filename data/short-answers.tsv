@@ -1,0 +1,11 @@
+# Expected answer<TAB>prompt. Each row is a separate, single-turn chat.
+42	What is 6 times 7? Reply with only the number.
+Tokyo	What is the capital of Japan? Reply with just the city name.
+cold	Give a one-word English antonym of hot.
+blue	A box holds a red key and a blue pen. What color is the pen? Answer in one word.
+9	What is the next number in the sequence 1, 3, 5, 7? Return only the number.
+5	You have 8 apples. You give away 3 apples. How many remain? Reply only with a digit.
+no	All trout are fish. Does that imply all fish are trout? Answer yes or no only.
+Mia	Mia is taller than Leo. Leo is taller than Raj. Who is tallest? Reply with just the name.
+Tuesday	If yesterday was Sunday, what day is tomorrow? Answer with one word.
+3	How many times does the letter r occur in strawberry? Return just the number.

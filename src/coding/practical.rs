@@ -1,0 +1,186 @@
+//! Independent scalar Rust tasks. Each has ten compile-time checks.
+use super::Task;
+
+pub(super) const TASKS: &[Task] = &[
+    Task {
+        sig: "const fn page_count(items: u32, per_page: u32) -> u32",
+        requirement: "Return the number of pages needed, counting a partial page. Return zero if items or per_page is zero. Support the full u32 range without overflow.",
+        assertions: &[
+            "page_count(0, 0) == 0",
+            "page_count(0, 10) == 0",
+            "page_count(10, 0) == 0",
+            "page_count(1, 10) == 1",
+            "page_count(10, 10) == 1",
+            "page_count(11, 10) == 2",
+            "page_count(123, 4) == 31",
+            "page_count(4294967295, 1) == 4294967295",
+            "page_count(4294967295, 2) == 2147483648",
+            "page_count(4294967295, 4294967295) == 1",
+        ],
+    },
+    Task {
+        sig: "const fn clock_shift(minute: i32, delta: i32) -> i32",
+        requirement: "Add delta minutes to a 24-hour clock and return the new minute of the day in 0 through 1439. The starting minute is valid. Delta ranges from -10000 to 10000, so wrap in both directions across multiple days.",
+        assertions: &[
+            "clock_shift(0, 0) == 0",
+            "clock_shift(0, -1) == 1439",
+            "clock_shift(1439, 1) == 0",
+            "clock_shift(75, -90) == 1425",
+            "clock_shift(120, 90) == 210",
+            "clock_shift(15, -15) == 0",
+            "clock_shift(800, -1440) == 800",
+            "clock_shift(1439, 2881) == 0",
+            "clock_shift(0, -10000) == 80",
+            "clock_shift(0, 10000) == 1360",
+        ],
+    },
+    Task {
+        sig: "const fn overlaps(start_a: u32, end_a: u32, start_b: u32, end_b: u32) -> bool",
+        requirement: "Return whether two meetings overlap for a positive duration. Meetings include the start and exclude the end. Touching endpoints do not overlap. Return false if either meeting has end less than or equal to start.",
+        assertions: &[
+            "overlaps(10, 20, 15, 25)",
+            "overlaps(15, 25, 10, 20)",
+            "overlaps(10, 20, 10, 20)",
+            "overlaps(5, 35, 10, 15)",
+            "!overlaps(10, 15, 15, 20)",
+            "!overlaps(15, 20, 10, 15)",
+            "!overlaps(1, 3, 4, 6)",
+            "!overlaps(5, 5, 1, 10)",
+            "!overlaps(1, 10, 7, 3)",
+            "overlaps(0, 4294967295, 4294967294, 4294967295)",
+        ],
+    },
+    Task {
+        sig: "const fn parking_fee(minutes: u32) -> u32",
+        requirement: "Return a parking charge in cents for a stay of 0 through 1440 minutes. The first 15 minutes are free. Each started 30-minute block after that costs 125 cents. Cap the total at 1000 cents.",
+        assertions: &[
+            "parking_fee(0) == 0",
+            "parking_fee(14) == 0",
+            "parking_fee(15) == 0",
+            "parking_fee(16) == 125",
+            "parking_fee(45) == 125",
+            "parking_fee(46) == 250",
+            "parking_fee(75) == 250",
+            "parking_fee(225) == 875",
+            "parking_fee(226) == 1000",
+            "parking_fee(1440) == 1000",
+        ],
+    },
+    Task {
+        sig: "const fn hex_value(byte: u8) -> i32",
+        requirement: "Decode one ASCII hexadecimal digit to its integer value from 0 through 15. Accept both letter cases. Return -1 for any other byte. Use numeric ASCII codes.",
+        assertions: &[
+            "hex_value(47) == -1",
+            "hex_value(48) == 0",
+            "hex_value(57) == 9",
+            "hex_value(58) == -1",
+            "hex_value(65) == 10",
+            "hex_value(70) == 15",
+            "hex_value(71) == -1",
+            "hex_value(97) == 10",
+            "hex_value(102) == 15",
+            "hex_value(255) == -1",
+        ],
+    },
+    Task {
+        sig: "const fn days_in_month(year: u32, month: u32) -> u32",
+        requirement: "Return the number of days in the given Gregorian month, with January numbered 1. Return zero for an invalid month. The year is between 1 and 9999 inclusive.",
+        assertions: &[
+            "days_in_month(2025, 0) == 0",
+            "days_in_month(2025, 13) == 0",
+            "days_in_month(1, 1) == 31",
+            "days_in_month(1900, 2) == 28",
+            "days_in_month(2000, 2) == 29",
+            "days_in_month(2024, 2) == 29",
+            "days_in_month(2025, 2) == 28",
+            "days_in_month(2025, 4) == 30",
+            "days_in_month(2025, 8) == 31",
+            "days_in_month(9999, 11) == 30",
+        ],
+    },
+    Task {
+        sig: "const fn retry_wait(retry: u32) -> u32",
+        requirement: "Return an exponential retry delay in milliseconds. Retry 0 has no delay. Retry 1 waits 250 milliseconds. Double the previous delay for each later retry, capped at 30000 milliseconds. Handle even the largest u32 retry efficiently.",
+        assertions: &[
+            "retry_wait(0) == 0",
+            "retry_wait(1) == 250",
+            "retry_wait(2) == 500",
+            "retry_wait(3) == 1000",
+            "retry_wait(6) == 8000",
+            "retry_wait(7) == 16000",
+            "retry_wait(8) == 30000",
+            "retry_wait(9) == 30000",
+            "retry_wait(32) == 30000",
+            "retry_wait(4294967295) == 30000",
+        ],
+    },
+    Task {
+        sig: "const fn http_class(status: u16) -> u16",
+        requirement: "Classify HTTP status codes from 100 through 599 by returning the hundreds digit, 1 through 5. Return zero for every status outside this range.",
+        assertions: &[
+            "http_class(0) == 0",
+            "http_class(99) == 0",
+            "http_class(100) == 1",
+            "http_class(204) == 2",
+            "http_class(301) == 3",
+            "http_class(429) == 4",
+            "http_class(500) == 5",
+            "http_class(599) == 5",
+            "http_class(600) == 0",
+            "http_class(65535) == 0",
+        ],
+    },
+    Task {
+        sig: "const fn in_circle(x: i32, y: i32, radius: i32) -> bool",
+        requirement: "Return whether the point (x, y) lies inside or on a circle centered at the origin. A negative radius is invalid and returns false. All three arguments range from -50000 through 50000. Avoid overflow.",
+        assertions: &[
+            "in_circle(0, 0, 0)",
+            "!in_circle(0, 0, -1)",
+            "!in_circle(1, 0, 0)",
+            "in_circle(3, 4, 5)",
+            "in_circle(-4, -3, 5)",
+            "!in_circle(4, 4, 5)",
+            "in_circle(-8, 2, 9)",
+            "in_circle(0, -50000, 50000)",
+            "in_circle(30000, 40000, 50000)",
+            "!in_circle(50000, 50000, 50000)",
+        ],
+    },
+    Task {
+        sig: "const fn fits_window(offset: u32, length: u32, capacity: u32) -> bool",
+        requirement: "A buffer has capacity bytes. Return whether a read of length bytes starting at the zero-based offset fits completely. A zero-length read at the end is valid. An offset beyond the end is always invalid. Support all u32 values without overflow.",
+        assertions: &[
+            "fits_window(0, 0, 0)",
+            "!fits_window(0, 1, 0)",
+            "fits_window(0, 10, 10)",
+            "fits_window(4, 6, 10)",
+            "!fits_window(4, 7, 10)",
+            "fits_window(10, 0, 10)",
+            "!fits_window(11, 0, 10)",
+            "fits_window(4294967295, 0, 4294967295)",
+            "!fits_window(4294967295, 1, 4294967295)",
+            "!fits_window(2, 4294967295, 20)",
+        ],
+    },
+];
+
+// These reference bodies exercise the verifier in tests only.
+#[cfg(test)]
+pub(super) const SOLUTIONS: &[&str] = &[
+    "if items == 0 || per_page == 0 { 0 } else { 1 + (items - 1) / per_page }",
+    "((minute + delta) % 1440 + 1440) % 1440",
+    "start_a < end_a && start_b < end_b && start_a < end_b && start_b < end_a",
+    "if minutes <= 15 { 0 } else if minutes > 225 { 1000 } else { (minutes - 15 + 29) / 30 * 125 }",
+    "if byte >= 48 && byte <= 57 { byte as i32 - 48 }
+     else if byte >= 65 && byte <= 70 { byte as i32 - 55 }
+     else if byte >= 97 && byte <= 102 { byte as i32 - 87 } else { -1 }",
+    "if month == 0 || month > 12 { 0 }
+     else if month == 2 {
+         if year % 400 == 0 || (year % 4 == 0 && year % 100 != 0) { 29 } else { 28 }
+     } else if month == 4 || month == 6 || month == 9 || month == 11 { 30 } else { 31 }",
+    "if retry == 0 { 0 } else if retry >= 8 { 30000 } else { 250 << (retry - 1) }",
+    "if status >= 100 && status <= 599 { status / 100 } else { 0 }",
+    "let a = x as i64; let b = y as i64; let r = radius as i64;
+     r >= 0 && a * a + b * b <= r * r",
+    "offset <= capacity && length <= capacity - offset",
+];

@@ -1,0 +1,254 @@
+{
+  "kind": "coding",
+  "timestamp": 1797834597082,
+  "model": "Qwen2.5-1.5B-Instruct",
+  "tokenLimit": 256,
+  "maxAttempts": 2,
+  "seconds": 27.61,
+  "tps": 53.2,
+  "rounds": [
+    {
+      "passed": 6,
+      "seconds": 20.2
+    },
+    {
+      "passed": 8,
+      "seconds": 27.61
+    }
+  ],
+  "tasks": [
+    {
+      "name": "is_even",
+      "signature": "const fn is_even(n: i32) -> bool",
+      "requirement": "Return true if n is even, false otherwise.",
+      "checks": 5,
+      "assertions": [
+        "is_even(0)",
+        "is_even(-16)",
+        "!is_even(-7)",
+        "!is_even(3)",
+        "is_even(32)"
+      ],
+      "attempts": [
+        {
+          "passed": false,
+          "tokens": 57,
+          "code": "```rust\nconst fn is_even(n: i32) -> bool {\n    let mut remainder = n % 2;\n    while remainder != 0 {\n        remainder = n % 2;\n        n -= 1;\n    }\n    remainder == 0\n}\n```",
+          "error": "<anon>:2:107: error[E0384]: cannot assign to immutable argument `n`: cannot assign to immutable argument\nerror: aborting due to 1 previous error"
+        },
+        {
+          "passed": true,
+          "tokens": 27,
+          "code": "```rust\nconst fn is_even(n: i32) -> bool {\n    n % 2 == 0\n}\n```",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "abs_diff",
+      "signature": "const fn abs_diff(a: i32, b: i32) -> i32",
+      "requirement": "Return the absolute difference of a and b. Both inputs are between -1000 and 1000.",
+      "checks": 4,
+      "assertions": [
+        "abs_diff(3, 7) == 4",
+        "abs_diff(-2, -10) == 8",
+        "abs_diff(2, 2) == 0",
+        "abs_diff(-3, 8) == 11"
+      ],
+      "attempts": [
+        {
+          "passed": false,
+          "tokens": 56,
+          "code": "```rust\nconst fn abs_diff(a: i32, b: i32) -> i32 {\n    let mut diff = a - b;\n    while diff < 0 {\n        diff += 2001;\n    }\n    diff\n}\n```",
+          "error": "<anon>:3:15: error[E0080]: evaluation panicked: assertion failed: abs_diff(3, 7) == 4: evaluation of `_` failed here\n<anon>:6:15: error[E0080]: evaluation panicked: assertion failed: abs_diff(-3, 8) == 11: evaluation of `_` failed here\nerror: aborting due to 2 previous errors"
+        },
+        {
+          "passed": true,
+          "tokens": 34,
+          "code": "```rust\nconst fn abs_diff(a: i32, b: i32) -> i32 {\n    (a - b).abs()\n}\n```",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "clamp",
+      "signature": "const fn clamp(n: i32, low: i32, high: i32) -> i32",
+      "requirement": "Clamp n to the inclusive interval [low, high]. Assume low <= high.",
+      "checks": 4,
+      "assertions": [
+        "clamp(-7, 0, 5) == 0",
+        "clamp(9, 1, 6) == 6",
+        "clamp(3, 0, 5) == 3",
+        "clamp(0, -4, -4) == -4"
+      ],
+      "attempts": [
+        {
+          "passed": true,
+          "tokens": 69,
+          "code": "```rust\nconst fn clamp(n: i32, low: i32, high: i32) -> i32 {\n    let mut n = n;\n    while n < low {\n        n += 1;\n    }\n    while n > high {\n        n -= 1;\n    }\n    n\n}\n```",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "sum_to",
+      "signature": "const fn sum_to(n: u32) -> u32",
+      "requirement": "Sum all integers from 1 to n inclusive. Return zero for n = 0. Assume n <= 1000.",
+      "checks": 4,
+      "assertions": [
+        "sum_to(0) == 0",
+        "sum_to(1) == 1",
+        "sum_to(12) == 78",
+        "sum_to(1000) == 500500"
+      ],
+      "attempts": [
+        {
+          "passed": true,
+          "tokens": 58,
+          "code": "```rust\nconst fn sum_to(n: u32) -> u32 {\n    let mut total = 0;\n    let mut i = 1;\n    while i <= n {\n        total += i;\n        i += 1;\n    }\n    total\n}\n```",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "leap_year",
+      "signature": "const fn leap_year(year: u32) -> bool",
+      "requirement": "Return true for Gregorian leap years and false otherwise.",
+      "checks": 5,
+      "assertions": [
+        "leap_year(2024)",
+        "!leap_year(1999)",
+        "!leap_year(1900)",
+        "leap_year(2000)",
+        "!leap_year(2100)"
+      ],
+      "attempts": [
+        {
+          "passed": true,
+          "tokens": 89,
+          "code": "```rust\nconst fn leap_year(year: u32) -> bool {\n    let mut year = year;\n    while year % 4 == 0 {\n        if year % 100 == 0 {\n            if year % 400 == 0 {\n                return true;\n            } else {\n                return false;\n            }\n        } else {\n            return true;\n        }\n    }\n    return false;\n}\n```",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "gcd",
+      "signature": "const fn gcd(a: u32, b: u32) -> u32",
+      "requirement": "Return the greatest common divisor. If both inputs are zero, return zero.",
+      "checks": 5,
+      "assertions": [
+        "gcd(48, 18) == 6",
+        "gcd(0, 0) == 0",
+        "gcd(0, 7) == 7",
+        "gcd(13, 7) == 1",
+        "gcd(12, 0) == 12"
+      ],
+      "attempts": [
+        {
+          "passed": true,
+          "tokens": 69,
+          "code": "```rust\nconst fn gcd(a: u32, b: u32) -> u32 {\n    let mut a = a;\n    let mut b = b;\n    while b != 0 {\n        let temp = b;\n        b = a % b;\n        a = temp;\n    }\n    a\n}\n```",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "fib",
+      "signature": "const fn fib(n: u32) -> u32",
+      "requirement": "Return Fibonacci number n. F(0) = 0, F(1) = 1. Use an iterative algorithm for n <= 30.",
+      "checks": 5,
+      "assertions": [
+        "fib(0) == 0",
+        "fib(1) == 1",
+        "fib(2) == 1",
+        "fib(8) == 21",
+        "fib(20) == 6765"
+      ],
+      "attempts": [
+        {
+          "passed": false,
+          "tokens": 79,
+          "code": "```rust\nconst fn fib(n: u32) -> u32 {\n    let mut a = 0;\n    let mut b = 1;\n    let mut c = 0;\n    while n > 0 {\n        let temp = b;\n        b = a + b;\n        a = temp;\n        n -= 1;\n    }\n    b\n}\n```",
+          "error": "<anon>:2:131: error[E0384]: cannot assign to immutable argument `n`: cannot assign to immutable argument\nerror: aborting due to 1 previous error"
+        },
+        {
+          "passed": false,
+          "tokens": 89,
+          "code": "```rust\nconst fn fib(n: u32) -> u32 {\n    if n <= 30 {\n        let mut a = 0;\n        let mut b = 1;\n        for _ in 0..n {\n            let temp = a;\n            a = b;\n            b = temp + b;\n        }\n        b\n    } else {\n        panic!(\"n is too large\");\n    }\n}\n```",
+          "error": "unsupported token \"for\""
+        }
+      ]
+    },
+    {
+      "name": "digit_sum",
+      "signature": "const fn digit_sum(n: u32) -> u32",
+      "requirement": "Return the sum of the base-10 digits of n.",
+      "checks": 4,
+      "assertions": [
+        "digit_sum(0) == 0",
+        "digit_sum(105) == 6",
+        "digit_sum(9999) == 36",
+        "digit_sum(42) == 6"
+      ],
+      "attempts": [
+        {
+          "passed": true,
+          "tokens": 69,
+          "code": "```rust\nconst fn digit_sum(n: u32) -> u32 {\n    let mut sum = 0;\n    let mut num = n;\n    while num > 0 {\n        let digit = num % 10;\n        sum += digit;\n        num /= 10;\n    }\n    sum\n}\n```",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "median",
+      "signature": "const fn median(a: i32, b: i32, c: i32) -> i32",
+      "requirement": "Return the middle value of the three integers in sorted order. Inputs can be equal.",
+      "checks": 6,
+      "assertions": [
+        "median(2, 1, 3) == 2",
+        "median(1, 3, 2) == 2",
+        "median(-7, 0, -7) == -7",
+        "median(5, 2, 2) == 2",
+        "median(4, 4, 4) == 4",
+        "median(8, -1, -7) == -1"
+      ],
+      "attempts": [
+        {
+          "passed": false,
+          "tokens": 52,
+          "code": "```rust\nconst fn median(a: i32, b: i32, c: i32) -> i32 {\n    let mut sorted = [a, b, c];\n    sorted.sort();\n    sorted[1]\n}\n```",
+          "error": "unsupported token \"[\""
+        },
+        {
+          "passed": false,
+          "tokens": 52,
+          "code": "```rust\nconst fn median(a: i32, b: i32, c: i32) -> i32 {\n    let mut nums = [a, b, c];\n    nums.sort();\n    nums[1]\n}\n```",
+          "error": "unsupported token \"[\""
+        }
+      ]
+    },
+    {
+      "name": "is_prime",
+      "signature": "const fn is_prime(n: u32) -> bool",
+      "requirement": "Return whether n is a prime number. Inputs are between 0 and 10000 inclusive.",
+      "checks": 7,
+      "assertions": [
+        "!is_prime(0)",
+        "!is_prime(1)",
+        "is_prime(2)",
+        "is_prime(97)",
+        "!is_prime(49)",
+        "!is_prime(111)",
+        "!is_prime(10000)"
+      ],
+      "attempts": [
+        {
+          "passed": true,
+          "tokens": 73,
+          "code": "```rust\nconst fn is_prime(n: u32) -> bool {\n    if n <= 1 {\n        return false;\n    }\n    let mut i = 2;\n    while i * i <= n {\n        if n % i == 0 {\n            return false;\n        }\n        i += 1;\n    }\n    true\n}\n```",
+          "error": null
+        }
+      ]
+    }
+  ]
+}

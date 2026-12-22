@@ -1,0 +1,63 @@
+{
+  "kind": "demo",
+  "timestamp": 1797834615878,
+  "model": "Byte transformer",
+  "parameters": 116736,
+  "training": 1770,
+  "validation": 180,
+  "correct": 180,
+  "seconds": 1.27,
+  "steps": 2000,
+  "batch": 4,
+  "lr": 0.003,
+  "width": 64,
+  "heads": 4,
+  "layers": 2,
+  "context": 32,
+  "seed": 42,
+  "loss": [
+    {
+      "step": 0,
+      "train": null,
+      "validation": 5.5147
+    },
+    {
+      "step": 500,
+      "train": 0.637375,
+      "validation": 0.002639,
+      "seconds": 0.35
+    },
+    {
+      "step": 1000,
+      "train": 0.00092,
+      "validation": 0.000231,
+      "seconds": 0.66
+    },
+    {
+      "step": 1500,
+      "train": 9.7e-05,
+      "validation": 3.4e-05,
+      "seconds": 0.96
+    },
+    {
+      "step": 2000,
+      "train": 1.7e-05,
+      "validation": 7e-06,
+      "seconds": 1.27
+    }
+  ],
+  "examples": [
+    {
+      "prompt": "// Sum of a and l",
+      "answer": "a + l"
+    },
+    {
+      "prompt": "// Max of a and l",
+      "answer": "a.max(l)"
+    },
+    {
+      "prompt": "// Min of a and l",
+      "answer": "a.min(l)"
+    }
+  ]
+}

@@ -1,0 +1,1148 @@
+{
+  "kind": "coding",
+  "maxAttempts": 2,
+  "model": "Qwen2.5-1.5B-Instruct",
+  "promptVersion": 2,
+  "rounds": [
+    {
+      "passed": 11,
+      "seconds": 92.702696834
+    },
+    {
+      "passed": 14,
+      "seconds": 191.033330042
+    }
+  ],
+  "seconds": 191.033330042,
+  "suite": "all",
+  "tasks": [
+    {
+      "assertions": [
+        "is_even(0)",
+        "is_even(-16)",
+        "!is_even(-7)",
+        "!is_even(3)",
+        "is_even(32)"
+      ],
+      "attempts": [
+        {
+          "code": "```rust\nconst fn is_even(n: i32) -> bool {\n    n % 2 == 0\n}\n```",
+          "decodeSeconds": 0.527952879,
+          "error": null,
+          "firstToken": 1.480987834,
+          "passed": true,
+          "prompt": "You are a Rust programmer. Write only the requested stable Rust const fn. Keep the exact signature. Use simple scalar arithmetic, comparisons and if/else expressions. No arrays, sorting methods, collections, function calls, macros, iterators or for loops. If iteration is necessary, use a while loop with a separate mutable index starting at zero. Never modify an argument. Think through edge cases before writing the code.\n\nReturn true if n is even, false otherwise.\nconst fn is_even(n: i32) -> bool",
+          "promptTokens": 133,
+          "reused": 0,
+          "seconds": 2.033018958,
+          "tokens": 27
+        }
+      ],
+      "checks": 5,
+      "name": "is_even",
+      "requirement": "Return true if n is even, false otherwise.",
+      "signature": "const fn is_even(n: i32) -> bool"
+    },
+    {
+      "assertions": [
+        "abs_diff(3, 7) == 4",
+        "abs_diff(-2, -10) == 8",
+        "abs_diff(2, 2) == 0",
+        "abs_diff(-3, 8) == 11"
+      ],
+      "attempts": [
+        {
+          "code": "```rust\nconst fn abs_diff(a: i32, b: i32) -> i32 {\n    if a > b {\n        a - b\n    } else {\n        b - a\n    }\n}\n```",
+          "decodeSeconds": 0.994832706,
+          "error": null,
+          "firstToken": 0.50472025,
+          "passed": true,
+          "prompt": "You are a Rust programmer. Write only the requested stable Rust const fn. Keep the exact signature. Use simple scalar arithmetic, comparisons and if/else expressions. No arrays, sorting methods, collections, function calls, macros, iterators or for loops. If iteration is necessary, use a while loop with a separate mutable index starting at zero. Never modify an argument. Think through edge cases before writing the code.\n\nReturn the absolute difference of a and b. Both inputs are between -1000 and 1000.\nconst fn abs_diff(a: i32, b: i32) -> i32",
+          "promptTokens": 156,
+          "reused": 107,
+          "seconds": 1.5202909999999998,
+          "tokens": 48
+        }
+      ],
+      "checks": 4,
+      "name": "abs_diff",
+      "requirement": "Return the absolute difference of a and b. Both inputs are between -1000 and 1000.",
+      "signature": "const fn abs_diff(a: i32, b: i32) -> i32"
+    },
+    {
+      "assertions": [
+        "clamp(-7, 0, 5) == 0",
+        "clamp(9, 1, 6) == 6",
+        "clamp(3, 0, 5) == 3",
+        "clamp(0, -4, -4) == -4"
+      ],
+      "attempts": [
+        {
+          "code": "```rust\nconst fn clamp(n: i32, low: i32, high: i32) -> i32 {\n    if n < low {\n        low\n    } else if n > high {\n        high\n    } else {\n        n\n    }\n}\n```",
+          "decodeSeconds": 1.2885320820000001,
+          "error": null,
+          "firstToken": 0.486535708,
+          "passed": true,
+          "prompt": "You are a Rust programmer. Write only the requested stable Rust const fn. Keep the exact signature. Use simple scalar arithmetic, comparisons and if/else expressions. No arrays, sorting methods, collections, function calls, macros, iterators or for loops. If iteration is necessary, use a while loop with a separate mutable index starting at zero. Never modify an argument. Think through edge cases before writing the code.\n\nClamp n to the inclusive interval [low, high]. Assume low <= high.\nconst fn clamp(n: i32, low: i32, high: i32) -> i32",
+          "promptTokens": 153,
+          "reused": 106,
+          "seconds": 1.79660075,
+          "tokens": 60
+        }
+      ],
+      "checks": 4,
+      "name": "clamp",
+      "requirement": "Clamp n to the inclusive interval [low, high]. Assume low <= high.",
+      "signature": "const fn clamp(n: i32, low: i32, high: i32) -> i32"
+    },
+    {
+      "assertions": [
+        "sum_to(0) == 0",
+        "sum_to(1) == 1",
+        "sum_to(12) == 78",
+        "sum_to(1000) == 500500"
+      ],
+      "attempts": [
+        {
+          "code": "```rust\nconst fn sum_to(n: u32) -> u32 {\n    if n == 0 {\n        0\n    } else {\n        let mut sum = 0;\n        let mut i = 1;\n        while i <= n {\n            sum += i;\n            i += 1;\n        }\n        sum\n    }\n}\n```",
+          "decodeSeconds": 1.662037712,
+          "error": null,
+          "firstToken": 0.471009917,
+          "passed": true,
+          "prompt": "You are a Rust programmer. Write only the requested stable Rust const fn. Keep the exact signature. Use simple scalar arithmetic, comparisons and if/else expressions. No arrays, sorting methods, collections, function calls, macros, iterators or for loops. If iteration is necessary, use a while loop with a separate mutable index starting at zero. Never modify an argument. Think through edge cases before writing the code.\n\nSum all integers from 1 to n inclusive. Return zero for n = 0. Assume n <= 1000.\nconst fn sum_to(n: u32) -> u32",
+          "promptTokens": 152,
+          "reused": 106,
+          "seconds": 2.155244,
+          "tokens": 75
+        }
+      ],
+      "checks": 4,
+      "name": "sum_to",
+      "requirement": "Sum all integers from 1 to n inclusive. Return zero for n = 0. Assume n <= 1000.",
+      "signature": "const fn sum_to(n: u32) -> u32"
+    },
+    {
+      "assertions": [
+        "leap_year(2024)",
+        "!leap_year(1999)",
+        "!leap_year(1900)",
+        "leap_year(2000)",
+        "!leap_year(2100)"
+      ],
+      "attempts": [
+        {
+          "code": "```rust\nconst fn leap_year(year: u32) -> bool {\n    if year % 400 == 0 {\n        true\n    } else if year % 100 == 0 {\n        false\n    } else if year % 4 == 0 {\n        true\n    } else {\n        false\n    }\n}\n```",
+          "decodeSeconds": 1.5582999100000001,
+          "error": null,
+          "firstToken": 0.285873833,
+          "passed": true,
+          "prompt": "You are a Rust programmer. Write only the requested stable Rust const fn. Keep the exact signature. Use simple scalar arithmetic, comparisons and if/else expressions. No arrays, sorting methods, collections, function calls, macros, iterators or for loops. If iteration is necessary, use a while loop with a separate mutable index starting at zero. Never modify an argument. Think through edge cases before writing the code.\n\nReturn true for Gregorian leap years and false otherwise.\nconst fn leap_year(year: u32) -> bool",
+          "promptTokens": 134,
+          "reused": 106,
+          "seconds": 1.865421833,
+          "tokens": 74
+        }
+      ],
+      "checks": 5,
+      "name": "leap_year",
+      "requirement": "Return true for Gregorian leap years and false otherwise.",
+      "signature": "const fn leap_year(year: u32) -> bool"
+    },
+    {
+      "assertions": [
+        "gcd(48, 18) == 6",
+        "gcd(0, 0) == 0",
+        "gcd(0, 7) == 7",
+        "gcd(13, 7) == 1",
+        "gcd(12, 0) == 12"
+      ],
+      "attempts": [
+        {
+          "code": "```rust\nconst fn gcd(a: u32, b: u32) -> u32 {\n    if a == 0 && b == 0 {\n        0\n    } else {\n        let mut a = a;\n        let mut b = b;\n        while b != 0 {\n            let temp = b;\n            b = a % b;\n            a = temp;\n        }\n        a\n    }\n}\n```",
+          "decodeSeconds": 1.945194963,
+          "error": null,
+          "firstToken": 0.411622167,
+          "passed": true,
+          "prompt": "You are a Rust programmer. Write only the requested stable Rust const fn. Keep the exact signature. Use simple scalar arithmetic, comparisons and if/else expressions. No arrays, sorting methods, collections, function calls, macros, iterators or for loops. If iteration is necessary, use a while loop with a separate mutable index starting at zero. Never modify an argument. Think through edge cases before writing the code.\n\nReturn the greatest common divisor. If both inputs are zero, return zero.\nconst fn gcd(a: u32, b: u32) -> u32",
+          "promptTokens": 145,
+          "reused": 107,
+          "seconds": 2.379738709,
+          "tokens": 91
+        }
+      ],
+      "checks": 5,
+      "name": "gcd",
+      "requirement": "Return the greatest common divisor. If both inputs are zero, return zero.",
+      "signature": "const fn gcd(a: u32, b: u32) -> u32"
+    },
+    {
+      "assertions": [
+        "fib(0) == 0",
+        "fib(1) == 1",
+        "fib(2) == 1",
+        "fib(8) == 21",
+        "fib(20) == 6765"
+      ],
+      "attempts": [
+        {
+          "code": "```rust\nconst fn fib(n: u32) -> u32 {\n    if n <= 1 {\n        n\n    } else {\n        let mut a = 0;\n        let mut b = 1;\n        for _ in 0..n {\n            let temp = a;\n            a = b;\n            b = temp + b;\n        }\n        b\n    }\n}\n```",
+          "decodeSeconds": 1.753873002,
+          "error": "unsupported token \"for\"",
+          "firstToken": 0.506087917,
+          "passed": false,
+          "prompt": "You are a Rust programmer. Write only the requested stable Rust const fn. Keep the exact signature. Use simple scalar arithmetic, comparisons and if/else expressions. No arrays, sorting methods, collections, function calls, macros, iterators or for loops. If iteration is necessary, use a while loop with a separate mutable index starting at zero. Never modify an argument. Think through edge cases before writing the code.\n\nReturn Fibonacci number n. F(0) = 0, F(1) = 1. Use an iterative algorithm for n <= 30.\nconst fn fib(n: u32) -> u32",
+          "promptTokens": 156,
+          "reused": 107,
+          "seconds": 2.2811102500000002,
+          "tokens": 83
+        },
+        {
+          "code": "```rust\nconst fn fib(n: u32) -> u32 {\n    let mut counter = 0;\n    let mut a = 0;\n    let mut b = 1;\n\n    while counter < n {\n        let temp = b;\n        b = a + b;\n        a = temp;\n        counter += 1;\n    }\n\n    a\n}\n```\n\nThis function uses an iterative approach to calculate the Fibonacci number `n`. It initializes two variables `a` and `b` to 0 and 1 respectively, and then iterates `n` times, updating `a` and `b` in each iteration. The final value of `a` is returned as the Fibonacci number.",
+          "decodeSeconds": 3.79665379,
+          "error": null,
+          "firstToken": 1.5210273330000001,
+          "passed": true,
+          "prompt": "Fill in this Rust code for a stable const fn. Answer with the complete function only. Use a simple efficient algorithm. Keep all data in integer variables. Prefer direct comparisons and if-else. For iteration, use an explicit mutable counter and a while loop. No arrays or library functions. Do not assign to arguments.\n\n// Return Fibonacci number n. F(0) = 0, F(1) = 1. Use an iterative algorithm for n <= 30.\nconst fn fib(n: u32) -> u32 {",
+          "promptTokens": 140,
+          "reused": 24,
+          "seconds": 5.345495875,
+          "tokens": 147
+        }
+      ],
+      "checks": 5,
+      "name": "fib",
+      "requirement": "Return Fibonacci number n. F(0) = 0, F(1) = 1. Use an iterative algorithm for n <= 30.",
+      "signature": "const fn fib(n: u32) -> u32"
+    },
+    {
+      "assertions": [
+        "digit_sum(0) == 0",
+        "digit_sum(105) == 6",
+        "digit_sum(9999) == 36",
+        "digit_sum(42) == 6"
+      ],
+      "attempts": [
+        {
+          "code": "```rust\nconst fn digit_sum(n: u32) -> u32 {\n    let mut sum = 0;\n    let mut num = n;\n\n    while num > 0 {\n        sum += num % 10;\n        num /= 10;\n    }\n\n    sum\n}\n```",
+          "decodeSeconds": 1.363602129,
+          "error": null,
+          "firstToken": 0.330771875,
+          "passed": true,
+          "prompt": "You are a Rust programmer. Write only the requested stable Rust const fn. Keep the exact signature. Use simple scalar arithmetic, comparisons and if/else expressions. No arrays, sorting methods, collections, function calls, macros, iterators or for loops. If iteration is necessary, use a while loop with a separate mutable index starting at zero. Never modify an argument. Think through edge cases before writing the code.\n\nReturn the sum of the base-10 digits of n.\nconst fn digit_sum(n: u32) -> u32",
+          "promptTokens": 138,
+          "reused": 107,
+          "seconds": 1.724006416,
+          "tokens": 63
+        }
+      ],
+      "checks": 4,
+      "name": "digit_sum",
+      "requirement": "Return the sum of the base-10 digits of n.",
+      "signature": "const fn digit_sum(n: u32) -> u32"
+    },
+    {
+      "assertions": [
+        "median(2, 1, 3) == 2",
+        "median(1, 3, 2) == 2",
+        "median(-7, 0, -7) == -7",
+        "median(5, 2, 2) == 2",
+        "median(4, 4, 4) == 4",
+        "median(8, -1, -7) == -1"
+      ],
+      "attempts": [
+        {
+          "code": "```rust\nconst fn median(a: i32, b: i32, c: i32) -> i32 {\n    if a <= b && b <= c {\n        b\n    } else if a <= c && c <= b {\n        c\n    } else {\n        a\n    }\n}\n```",
+          "decodeSeconds": 1.6571254610000001,
+          "error": "<anon>:6:15: error[E0080]: evaluation panicked: assertion failed: median(5, 2, 2) == 2: evaluation of `_` failed here\n<anon>:8:15: error[E0080]: evaluation panicked: assertion failed: median(8, -1, -7) == -1: evaluation of `_` failed here\nerror: aborting due to 2 previous errors",
+          "firstToken": 0.517828334,
+          "passed": false,
+          "prompt": "You are a Rust programmer. Write only the requested stable Rust const fn. Keep the exact signature. Use simple scalar arithmetic, comparisons and if/else expressions. No arrays, sorting methods, collections, function calls, macros, iterators or for loops. If iteration is necessary, use a while loop with a separate mutable index starting at zero. Never modify an argument. Think through edge cases before writing the code.\n\nReturn the middle value of the three integers in sorted order. Inputs can be equal.\nconst fn median(a: i32, b: i32, c: i32) -> i32",
+          "promptTokens": 153,
+          "reused": 108,
+          "seconds": 2.199370208,
+          "tokens": 68
+        },
+        {
+          "code": "```rust\nconst fn median(a: i32, b: i32, c: i32) -> i32 {\n    let mut counter = 0;\n    while counter < 3 {\n        if a < b && a < c {\n            if b < c {\n                return b;\n            } else {\n                return c;\n            }\n        } else if b < a && b < c {\n            if a < c {\n                return a;\n            } else {\n                return c;\n            }\n        } else if c < a && c < b {\n            if a < b {\n                return a;\n            } else {\n                return b;\n            }\n        }\n        counter += 1;\n    }\n    0 // In case all three numbers are equal\n}\n```",
+          "decodeSeconds": 4.776260507,
+          "error": "<anon>:5:15: error[E0080]: evaluation panicked: assertion failed: median(-7, 0, -7) == -7: evaluation of `_` failed here\n<anon>:6:15: error[E0080]: evaluation panicked: assertion failed: median(5, 2, 2) == 2: evaluation of `_` failed here\n<anon>:7:15: error[E0080]: evaluation panicked: assertion failed: median(4, 4, 4) == 4: evaluation of `_` failed here\nerror: aborting due to 3 previous errors",
+          "firstToken": 0.567624834,
+          "passed": false,
+          "prompt": "Fill in this Rust code for a stable const fn. Answer with the complete function only. Use a simple efficient algorithm. Keep all data in integer variables. Prefer direct comparisons and if-else. For iteration, use an explicit mutable counter and a while loop. No arrays or library functions. Do not assign to arguments.\n\n// Return the middle value of the three integers in sorted order. Inputs can be equal.\nconst fn median(a: i32, b: i32, c: i32) -> i32 {",
+          "promptTokens": 137,
+          "reused": 90,
+          "seconds": 5.367722416,
+          "tokens": 162
+        }
+      ],
+      "checks": 6,
+      "name": "median",
+      "requirement": "Return the middle value of the three integers in sorted order. Inputs can be equal.",
+      "signature": "const fn median(a: i32, b: i32, c: i32) -> i32"
+    },
+    {
+      "assertions": [
+        "!is_prime(0)",
+        "!is_prime(1)",
+        "is_prime(2)",
+        "is_prime(97)",
+        "!is_prime(49)",
+        "!is_prime(111)",
+        "!is_prime(10000)"
+      ],
+      "attempts": [
+        {
+          "code": "```rust\nconst fn is_prime(n: u32) -> bool {\n    if n <= 1 {\n        return false;\n    }\n    if n <= 3 {\n        return true;\n    }\n    if n % 2 == 0 || n % 3 == 0 {\n        return false;\n    }\n    let mut i = 5;\n    while i * i <= n {\n        if n % i == 0 {\n            return false;\n        }\n        i += 2;\n    }\n    true\n}\n```",
+          "decodeSeconds": 2.814043004,
+          "error": null,
+          "firstToken": 0.452435959,
+          "passed": true,
+          "prompt": "You are a Rust programmer. Write only the requested stable Rust const fn. Keep the exact signature. Use simple scalar arithmetic, comparisons and if/else expressions. No arrays, sorting methods, collections, function calls, macros, iterators or for loops. If iteration is necessary, use a while loop with a separate mutable index starting at zero. Never modify an argument. Think through edge cases before writing the code.\n\nReturn whether n is a prime number. Inputs are between 0 and 10000 inclusive.\nconst fn is_prime(n: u32) -> bool",
+          "promptTokens": 145,
+          "reused": 107,
+          "seconds": 3.292469125,
+          "tokens": 110
+        }
+      ],
+      "checks": 7,
+      "name": "is_prime",
+      "requirement": "Return whether n is a prime number. Inputs are between 0 and 10000 inclusive.",
+      "signature": "const fn is_prime(n: u32) -> bool"
+    },
+    {
+      "assertions": [
+        "!power_of_two(0)",
+        "power_of_two(1)",
+        "power_of_two(2)",
+        "!power_of_two(3)",
+        "!power_of_two(18)",
+        "power_of_two(65536)",
+        "!power_of_two(2147483647)",
+        "power_of_two(2147483648)",
+        "!power_of_two(4294967295)"
+      ],
+      "attempts": [
+        {
+          "code": "```rust\nconst fn power_of_two(n: u32) -> bool {\n    if n == 0 {\n        return false;\n    }\n    let mut i = 0;\n    while (1 << i) <= n {\n        if (1 << i) == n {\n            return true;\n        }\n        i += 1;\n    }\n    false\n}\n```",
+          "decodeSeconds": 1.9300369210000001,
+          "error": "<anon>:11:24: error[E0080]: attempt to shift left by `32_i32`, which would overflow: evaluation of `_` failed inside this call\nerror: aborting due to 1 previous error",
+          "firstToken": 0.421419958,
+          "passed": false,
+          "prompt": "You are a Rust programmer. Write only the requested stable Rust const fn. Keep the exact signature. Use simple scalar arithmetic, comparisons and if/else expressions. No arrays, sorting methods, collections, function calls, macros, iterators or for loops. If iteration is necessary, use a while loop with a separate mutable index starting at zero. Never modify an argument. Think through edge cases before writing the code.\n\nReturn whether n is an exact power of two, including 1. Zero is not a power of two.\nconst fn power_of_two(n: u32) -> bool",
+          "promptTokens": 146,
+          "reused": 110,
+          "seconds": 2.377556042,
+          "tokens": 77
+        },
+        {
+          "code": "```rust\nconst fn power_of_two(n: u32) -> bool {\n    let mut counter = 0;\n    while (1 << counter) <= n {\n        if (1 << counter) == n {\n            return true;\n        }\n        counter += 1;\n    }\n    false\n}\n```\n\nThis function checks if a given number `n` is an exact power of two by iterating through powers of two until it finds the first power that equals `n`. If such a power is found, it returns `true`; otherwise, it returns `false`.",
+          "decodeSeconds": 2.777697749,
+          "error": "<anon>:11:24: error[E0080]: attempt to shift left by `32_i32`, which would overflow: evaluation of `_` failed inside this call\nerror: aborting due to 1 previous error",
+          "firstToken": 0.422141542,
+          "passed": false,
+          "prompt": "Fill in this Rust code for a stable const fn. Answer with the complete function only. Use a simple efficient algorithm. Keep all data in integer variables. Prefer direct comparisons and if-else. For iteration, use an explicit mutable counter and a while loop. No arrays or library functions. Do not assign to arguments.\n\n// Return whether n is an exact power of two, including 1. Zero is not a power of two.\nconst fn power_of_two(n: u32) -> bool {",
+          "promptTokens": 130,
+          "reused": 90,
+          "seconds": 3.220731042,
+          "tokens": 117
+        }
+      ],
+      "checks": 9,
+      "name": "power_of_two",
+      "requirement": "Return whether n is an exact power of two, including 1. Zero is not a power of two.",
+      "signature": "const fn power_of_two(n: u32) -> bool"
+    },
+    {
+      "assertions": [
+        "floor_div(0, -2) == 0",
+        "floor_div(7, 3) == 2",
+        "floor_div(-7, 3) == -3",
+        "floor_div(7, -3) == -3",
+        "floor_div(-7, -3) == 2",
+        "floor_div(-6, 3) == -2",
+        "floor_div(6, -3) == -2",
+        "floor_div(-1, 10000) == -1",
+        "floor_div(-10000, -1) == 10000"
+      ],
+      "attempts": [
+        {
+          "code": "```rust\nconst fn floor_div(a: i32, b: i32) -> i32 {\n    if b == 0 {\n        panic!(\"Division by zero is not allowed.\");\n    }\n\n    let mut quotient = a / b;\n    if quotient < 0 {\n        quotient -= 1;\n    }\n    quotient\n}\n```",
+          "decodeSeconds": 2.005899337,
+          "error": "unsupported token \"panic\"",
+          "firstToken": 0.744383917,
+          "passed": false,
+          "prompt": "You are a Rust programmer. Write only the requested stable Rust const fn. Keep the exact signature. Use simple scalar arithmetic, comparisons and if/else expressions. No arrays, sorting methods, collections, function calls, macros, iterators or for loops. If iteration is necessary, use a while loop with a separate mutable index starting at zero. Never modify an argument. Think through edge cases before writing the code.\n\nDivide a by b and round down toward negative infinity. Both inputs are in -10000 to 10000 inclusive and b is nonzero.\nconst fn floor_div(a: i32, b: i32) -> i32",
+          "promptTokens": 166,
+          "reused": 106,
+          "seconds": 2.792163042,
+          "tokens": 72
+        },
+        {
+          "code": "```rust\nconst fn floor_div(a: i32, b: i32) -> i32 {\n    let mut counter = 0;\n    while a >= b {\n        a -= b;\n        counter += 1;\n    }\n    counter\n}\n```\n\nThis function calculates the floor division of `a` by `b` by repeatedly subtracting `b` from `a` until `a` is less than `b`, and then returns the number of times `b` was subtracted from `a`. This effectively rounds down `a` to the nearest integer less than or equal to `a` when `b` is positive, and rounds up when `b` is negative.",
+          "decodeSeconds": 3.173156118,
+          "error": "<anon>:2:82: error[E0384]: cannot assign to immutable argument `a`: cannot assign to immutable argument\nerror: aborting due to 1 previous error",
+          "firstToken": 0.603587292,
+          "passed": false,
+          "prompt": "Fill in this Rust code for a stable const fn. Answer with the complete function only. Use a simple efficient algorithm. Keep all data in integer variables. Prefer direct comparisons and if-else. For iteration, use an explicit mutable counter and a while loop. No arrays or library functions. Do not assign to arguments.\n\n// Divide a by b and round down toward negative infinity. Both inputs are in -10000 to 10000 inclusive and b is nonzero.\nconst fn floor_div(a: i32, b: i32) -> i32 {",
+          "promptTokens": 149,
+          "reused": 89,
+          "seconds": 3.799772708,
+          "tokens": 145
+        }
+      ],
+      "checks": 9,
+      "name": "floor_div",
+      "requirement": "Divide a by b and round down toward negative infinity. Both inputs are in -10000 to 10000 inclusive and b is nonzero.",
+      "signature": "const fn floor_div(a: i32, b: i32) -> i32"
+    },
+    {
+      "assertions": [
+        "reverse_byte(0) == 0",
+        "reverse_byte(1) == 128",
+        "reverse_byte(128) == 1",
+        "reverse_byte(240) == 15",
+        "reverse_byte(85) == 170",
+        "reverse_byte(22) == 104",
+        "reverse_byte(153) == 153",
+        "reverse_byte(255) == 255"
+      ],
+      "attempts": [
+        {
+          "code": "```rust\nconst fn reverse_byte(n: u8) -> u8 {\n    let mask = 0x0f; // Mask to isolate the least significant byte\n    let byte = n & mask; // Extract the least significant byte\n    let byte_reversed = byte >> 4; // Reverse the byte\n    byte_reversed << 4 | byte // Combine the reversed byte with the original byte\n}\n```",
+          "decodeSeconds": 2.287069503,
+          "error": "<anon>:4:15: error[E0080]: evaluation panicked: assertion failed: reverse_byte(1) == 128: evaluation of `_` failed here\n<anon>:5:15: error[E0080]: evaluation panicked: assertion failed: reverse_byte(128) == 1: evaluation of `_` failed here\n<anon>:6:15: error[E0080]: evaluation panicked: assertion failed: reverse_byte(240) == 15: evaluation of `_` failed here\n<anon>:7:15: error[E0080]: evaluation panicked: assertion failed: reverse_byte(85) == 170: evaluation of `_` failed here\n<anon>:8:15: error[E0080]: evaluation panicked: assertion failed: reverse_byte(22) == 104: evaluation of `_` failed here\n<anon>:9:15: error[E0080]: evaluation panicked: assertion failed: reverse_byte(153) == 153: evaluation of `_` failed here\n<anon>:10:15: error[E0080]: evaluation panicked: assertion failed: reverse_byte(255) == 255: evaluation of `_` failed here\nerror: aborting due to 7 previous errors",
+          "firstToken": 0.493673167,
+          "passed": false,
+          "prompt": "You are a Rust programmer. Write only the requested stable Rust const fn. Keep the exact signature. Use simple scalar arithmetic, comparisons and if/else expressions. No arrays, sorting methods, collections, function calls, macros, iterators or for loops. If iteration is necessary, use a while loop with a separate mutable index starting at zero. Never modify an argument. Think through edge cases before writing the code.\n\nReverse the order of all eight bits of n, including leading zeros. Use bit shifts and masks.\nconst fn reverse_byte(n: u8) -> u8",
+          "promptTokens": 143,
+          "reused": 106,
+          "seconds": 2.807872959,
+          "tokens": 87
+        },
+        {
+          "code": "```rust\nconst fn reverse_byte(n: u8) -> u8 {\n    let mut result = 0;\n    let mut counter = 0;\n\n    while counter < 8 {\n        let bit = (n >> counter) & 1;\n        result |= bit << (7 - counter);\n        counter += 1;\n    }\n\n    result\n}\n```\n\nThis function reverses the order of all eight bits of the input `n`, including leading zeros. It uses bit shifts and masks to achieve this. The `counter` variable keeps track of the current bit position, and the `result` variable accumulates the reversed bits.",
+          "decodeSeconds": 2.983876537,
+          "error": null,
+          "firstToken": 0.376503417,
+          "passed": true,
+          "prompt": "Fill in this Rust code for a stable const fn. Answer with the complete function only. Use a simple efficient algorithm. Keep all data in integer variables. Prefer direct comparisons and if-else. For iteration, use an explicit mutable counter and a while loop. No arrays or library functions. Do not assign to arguments.\n\n// Reverse the order of all eight bits of n, including leading zeros. Use bit shifts and masks.\nconst fn reverse_byte(n: u8) -> u8 {",
+          "promptTokens": 127,
+          "reused": 89,
+          "seconds": 3.383578917,
+          "tokens": 131
+        }
+      ],
+      "checks": 8,
+      "name": "reverse_byte",
+      "requirement": "Reverse the order of all eight bits of n, including leading zeros. Use bit shifts and masks.",
+      "signature": "const fn reverse_byte(n: u8) -> u8"
+    },
+    {
+      "assertions": [
+        "count_digit(0, 0) == 1",
+        "count_digit(0, 7) == 0",
+        "count_digit(7, 7) == 1",
+        "count_digit(81, 0) == 0",
+        "count_digit(10001, 0) == 3",
+        "count_digit(50550, 5) == 3",
+        "count_digit(2222222222, 2) == 10",
+        "count_digit(4294967295, 9) == 3"
+      ],
+      "attempts": [
+        {
+          "code": "```rust\nconst fn count_digit(n: u32, digit: u32) -> u32 {\n    let mut count = 0;\n    let mut num = n;\n    while num > 0 {\n        let digit_at_index = num % 10;\n        if digit_at_index == digit {\n            count += 1;\n        }\n        num /= 10;\n    }\n    count\n}\n```",
+          "decodeSeconds": 3.075286833,
+          "error": "<anon>:3:15: error[E0080]: evaluation panicked: assertion failed: count_digit(0, 0) == 1: evaluation of `_` failed here\nerror: aborting due to 1 previous error",
+          "firstToken": 0.639663875,
+          "passed": false,
+          "prompt": "You are a Rust programmer. Write only the requested stable Rust const fn. Keep the exact signature. Use simple scalar arithmetic, comparisons and if/else expressions. No arrays, sorting methods, collections, function calls, macros, iterators or for loops. If iteration is necessary, use a while loop with a separate mutable index starting at zero. Never modify an argument. Think through edge cases before writing the code.\n\nCount occurrences of digit (0 through 9) in the decimal representation of n, without leading zeros. The number zero has one digit.\nconst fn count_digit(n: u32, digit: u32) -> u32",
+          "promptTokens": 159,
+          "reused": 106,
+          "seconds": 3.781433292,
+          "tokens": 88
+        },
+        {
+          "code": "```rust\nconst fn count_digit(n: u32, digit: u32) -> u32 {\n    let mut count = 0;\n    let mut num = n;\n    let mut counter = 0;\n\n    while num > 0 {\n        counter += 1;\n        num = num / 10;\n    }\n\n    for _ in 0..counter {\n        if num % 10 == digit {\n            count += 1;\n        }\n        num /= 10;\n    }\n\n    count\n}\n```\n\nThis function counts the occurrences of a digit in the decimal representation of a number without leading zeros. It uses a while loop to count the number of digits in the number and then iterates through each digit to count the occurrences of the specified digit.",
+          "decodeSeconds": 3.878786417,
+          "error": "unsupported token \"for\"",
+          "firstToken": 0.565025292,
+          "passed": false,
+          "prompt": "Fill in this Rust code for a stable const fn. Answer with the complete function only. Use a simple efficient algorithm. Keep all data in integer variables. Prefer direct comparisons and if-else. For iteration, use an explicit mutable counter and a while loop. No arrays or library functions. Do not assign to arguments.\n\n// Count occurrences of digit (0 through 9) in the decimal representation of n, without leading zeros. The number zero has one digit.\nconst fn count_digit(n: u32, digit: u32) -> u32 {",
+          "promptTokens": 143,
+          "reused": 89,
+          "seconds": 4.4677195,
+          "tokens": 162
+        }
+      ],
+      "checks": 8,
+      "name": "count_digit",
+      "requirement": "Count occurrences of digit (0 through 9) in the decimal representation of n, without leading zeros. The number zero has one digit.",
+      "signature": "const fn count_digit(n: u32, digit: u32) -> u32"
+    },
+    {
+      "assertions": [
+        "isqrt(0) == 0",
+        "isqrt(1) == 1",
+        "isqrt(2) == 1",
+        "isqrt(15) == 3",
+        "isqrt(16) == 4",
+        "isqrt(17) == 4",
+        "isqrt(65535) == 255",
+        "isqrt(999999) == 999",
+        "isqrt(1000000) == 1000"
+      ],
+      "attempts": [
+        {
+          "code": "```rust\nconst fn isqrt(n: u32) -> u32 {\n    let mut i = 0;\n    while i * i <= n {\n        i += 1;\n    }\n    i - 1\n}\n```",
+          "decodeSeconds": 1.585826495,
+          "error": null,
+          "firstToken": 1.18486625,
+          "passed": true,
+          "prompt": "You are a Rust programmer. Write only the requested stable Rust const fn. Keep the exact signature. Use simple scalar arithmetic, comparisons and if/else expressions. No arrays, sorting methods, collections, function calls, macros, iterators or for loops. If iteration is necessary, use a while loop with a separate mutable index starting at zero. Never modify an argument. Think through edge cases before writing the code.\n\nReturn the largest integer whose square is at most n. Use integer arithmetic only. Assume n is at most 1000000.\nconst fn isqrt(n: u32) -> u32",
+          "promptTokens": 155,
+          "reused": 106,
+          "seconds": 2.797070417,
+          "tokens": 50
+        }
+      ],
+      "checks": 9,
+      "name": "isqrt",
+      "requirement": "Return the largest integer whose square is at most n. Use integer arithmetic only. Assume n is at most 1000000.",
+      "signature": "const fn isqrt(n: u32) -> u32"
+    },
+    {
+      "assertions": [
+        "longest_ones(0) == 0",
+        "longest_ones(1) == 1",
+        "longest_ones(21) == 1",
+        "longest_ones(103) == 3",
+        "longest_ones(241) == 4",
+        "longest_ones(1022) == 9",
+        "longest_ones(2147483649) == 1",
+        "longest_ones(4294901760) == 16",
+        "longest_ones(4294967295) == 32"
+      ],
+      "attempts": [
+        {
+          "code": "```rust\nconst fn longest_ones(n: u32) -> u32 {\n    let mut longest = 0;\n    let mut current = 0;\n    let mut index = 0;\n\n    while index < 32 {\n        if (n >> index) & 1 == 1 {\n            current += 1;\n            if current > longest {\n                longest = current;\n            }\n        } else {\n            current = 0;\n        }\n        index += 1;\n    }\n\n    longest\n}\n```",
+          "decodeSeconds": 2.913824291,
+          "error": null,
+          "firstToken": 0.655491333,
+          "passed": true,
+          "prompt": "You are a Rust programmer. Write only the requested stable Rust const fn. Keep the exact signature. Use simple scalar arithmetic, comparisons and if/else expressions. No arrays, sorting methods, collections, function calls, macros, iterators or for loops. If iteration is necessary, use a while loop with a separate mutable index starting at zero. Never modify an argument. Think through edge cases before writing the code.\n\nReturn the length of the longest consecutive run of 1 bits in the 32-bit binary representation of n. Return zero if there are no set bits.\nconst fn longest_ones(n: u32) -> u32",
+          "promptTokens": 158,
+          "reused": 108,
+          "seconds": 3.593500208,
+          "tokens": 109
+        }
+      ],
+      "checks": 9,
+      "name": "longest_ones",
+      "requirement": "Return the length of the longest consecutive run of 1 bits in the 32-bit binary representation of n. Return zero if there are no set bits.",
+      "signature": "const fn longest_ones(n: u32) -> u32"
+    },
+    {
+      "assertions": [
+        "is_palindrome(0)",
+        "is_palindrome(9)",
+        "!is_palindrome(10)",
+        "is_palindrome(11)",
+        "is_palindrome(101)",
+        "!is_palindrome(1210)",
+        "is_palindrome(1221)",
+        "!is_palindrome(12341)",
+        "is_palindrome(900101009)"
+      ],
+      "attempts": [
+        {
+          "code": "```rust\nconst fn is_palindrome(n: u32) -> bool {\n    let mut digits = 0;\n    let mut num = n;\n    while num > 0 {\n        digits += 1;\n        num /= 10;\n    }\n\n    let mut i = 0;\n    while i < digits / 2 {\n        if n % 10 != n / 10.pow(digits - i - 1) {\n            return false;\n        }\n        i += 1;\n    }\n    true\n}\n```",
+          "decodeSeconds": 2.890896252,
+          "error": "<anon>:2:186: error[E0689]: can't call method `pow` on ambiguous numeric type `{integer}`\nerror: aborting due to 1 previous error",
+          "firstToken": 0.539579375,
+          "passed": false,
+          "prompt": "You are a Rust programmer. Write only the requested stable Rust const fn. Keep the exact signature. Use simple scalar arithmetic, comparisons and if/else expressions. No arrays, sorting methods, collections, function calls, macros, iterators or for loops. If iteration is necessary, use a while loop with a separate mutable index starting at zero. Never modify an argument. Think through edge cases before writing the code.\n\nReturn whether the decimal digits of n read the same forward and backward. Ignore no digits and add no leading zeros. Assume n has at most nine digits.\nconst fn is_palindrome(n: u32) -> bool",
+          "promptTokens": 155,
+          "reused": 107,
+          "seconds": 3.458941709,
+          "tokens": 112
+        },
+        {
+          "code": "```rust\nconst fn is_palindrome(n: u32) -> bool {\n    let mut counter = 0;\n    let mut num = n;\n    let mut reversed = 0;\n\n    while num > 0 {\n        let digit = num % 10;\n        reversed = reversed * 10 + digit;\n        num /= 10;\n        counter += 1;\n    }\n\n    counter == 10 || reversed == n\n}\n```\n\nThis function checks if the digits of a given number `n` read the same forward and backward, ignoring any leading zeros and no digits. It uses a while loop to extract each digit from the number and constructs the reversed number. Finally, it compares the original number with the reversed number to determine if the digits are the same.",
+          "decodeSeconds": 3.997921126,
+          "error": null,
+          "firstToken": 0.572593583,
+          "passed": true,
+          "prompt": "Fill in this Rust code for a stable const fn. Answer with the complete function only. Use a simple efficient algorithm. Keep all data in integer variables. Prefer direct comparisons and if-else. For iteration, use an explicit mutable counter and a while loop. No arrays or library functions. Do not assign to arguments.\n\n// Return whether the decimal digits of n read the same forward and backward. Ignore no digits and add no leading zeros. Assume n has at most nine digits.\nconst fn is_palindrome(n: u32) -> bool {",
+          "promptTokens": 139,
+          "reused": 89,
+          "seconds": 4.595497834,
+          "tokens": 163
+        }
+      ],
+      "checks": 9,
+      "name": "is_palindrome",
+      "requirement": "Return whether the decimal digits of n read the same forward and backward. Ignore no digits and add no leading zeros. Assume n has at most nine digits.",
+      "signature": "const fn is_palindrome(n: u32) -> bool"
+    },
+    {
+      "assertions": [
+        "zeroes_in_fact(0) == 0",
+        "zeroes_in_fact(4) == 0",
+        "zeroes_in_fact(5) == 1",
+        "zeroes_in_fact(11) == 2",
+        "zeroes_in_fact(24) == 4",
+        "zeroes_in_fact(25) == 6",
+        "zeroes_in_fact(100) == 24",
+        "zeroes_in_fact(125) == 31",
+        "zeroes_in_fact(100000) == 24999"
+      ],
+      "attempts": [
+        {
+          "code": "```rust\nconst fn zeroes_in_fact(n: u32) -> u32 {\n    let mut count = 0;\n    let mut factorial = 1;\n\n    while factorial < n {\n        factorial *= n;\n    }\n\n    while factorial % 10 == 0 {\n        count += 1;\n        factorial /= 10;\n    }\n\n    count\n}\n```",
+          "decodeSeconds": 2.127679378,
+          "error": "<anon>:5:15: error[E0080]: evaluation panicked: assertion failed: zeroes_in_fact(5) == 1: evaluation of `_` failed here\n<anon>:6:15: error[E0080]: evaluation panicked: assertion failed: zeroes_in_fact(11) == 2: evaluation of `_` failed here\n<anon>:7:15: error[E0080]: evaluation panicked: assertion failed: zeroes_in_fact(24) == 4: evaluation of `_` failed here\n<anon>:8:15: error[E0080]: evaluation panicked: assertion failed: zeroes_in_fact(25) == 6: evaluation of `_` failed here\n<anon>:9:15: error[E0080]: evaluation panicked: assertion failed: zeroes_in_fact(100) == 24: evaluation of `_` failed here\n<anon>:10:15: error[E0080]: evaluation panicked: assertion failed: zeroes_in_fact(125) == 31: evaluation of `_` failed here\n<anon>:11:15: error[E0080]: evaluation panicked: assertion failed: zeroes_in_fact(100000) == 24999: evaluation of `_` failed here\nerror: aborting due to 7 previous errors",
+          "firstToken": 0.765611125,
+          "passed": false,
+          "prompt": "You are a Rust programmer. Write only the requested stable Rust const fn. Keep the exact signature. Use simple scalar arithmetic, comparisons and if/else expressions. No arrays, sorting methods, collections, function calls, macros, iterators or for loops. If iteration is necessary, use a while loop with a separate mutable index starting at zero. Never modify an argument. Think through edge cases before writing the code.\n\nCount trailing zeros in the decimal representation of n factorial. Assume n is at most 100000. The factorial itself may be too large to store.\nconst fn zeroes_in_fact(n: u32) -> u32",
+          "promptTokens": 160,
+          "reused": 106,
+          "seconds": 2.917150333,
+          "tokens": 79
+        },
+        {
+          "code": "```rust\nconst fn zeroes_in_fact(n: u32) -> u32 {\n    let mut count = 0;\n    let mut factorial = 1;\n    let mut i = 1;\n\n    while factorial % 10 == 0 {\n        count += 1;\n        i += 1;\n        factorial *= i;\n    }\n\n    count\n}\n```\n\nThis function calculates the number of trailing zeros in the decimal representation of `n!` by iterating through the numbers from 1 to `n`, multiplying them together, and counting how many times the result is divisible by 10. Since 10 is the product of 2 and 5, and there are always more factors of 2 than 5 in the factorial, the number of trailing zeros is determined by the number of times 5 is a factor in the numbers from 1 to `n`.",
+          "decodeSeconds": 4.406544084,
+          "error": "<anon>:5:15: error[E0080]: evaluation panicked: assertion failed: zeroes_in_fact(5) == 1: evaluation of `_` failed here\n<anon>:6:15: error[E0080]: evaluation panicked: assertion failed: zeroes_in_fact(11) == 2: evaluation of `_` failed here\n<anon>:7:15: error[E0080]: evaluation panicked: assertion failed: zeroes_in_fact(24) == 4: evaluation of `_` failed here\n<anon>:8:15: error[E0080]: evaluation panicked: assertion failed: zeroes_in_fact(25) == 6: evaluation of `_` failed here\n<anon>:9:15: error[E0080]: evaluation panicked: assertion failed: zeroes_in_fact(100) == 24: evaluation of `_` failed here\n<anon>:10:15: error[E0080]: evaluation panicked: assertion failed: zeroes_in_fact(125) == 31: evaluation of `_` failed here\n<anon>:11:15: error[E0080]: evaluation panicked: assertion failed: zeroes_in_fact(100000) == 24999: evaluation of `_` failed here\nerror: aborting due to 7 previous errors",
+          "firstToken": 0.608591167,
+          "passed": false,
+          "prompt": "Fill in this Rust code for a stable const fn. Answer with the complete function only. Use a simple efficient algorithm. Keep all data in integer variables. Prefer direct comparisons and if-else. For iteration, use an explicit mutable counter and a while loop. No arrays or library functions. Do not assign to arguments.\n\n// Count trailing zeros in the decimal representation of n factorial. Assume n is at most 100000. The factorial itself may be too large to store.\nconst fn zeroes_in_fact(n: u32) -> u32 {",
+          "promptTokens": 144,
+          "reused": 89,
+          "seconds": 5.039707416,
+          "tokens": 183
+        }
+      ],
+      "checks": 9,
+      "name": "zeroes_in_fact",
+      "requirement": "Count trailing zeros in the decimal representation of n factorial. Assume n is at most 100000. The factorial itself may be too large to store.",
+      "signature": "const fn zeroes_in_fact(n: u32) -> u32"
+    },
+    {
+      "assertions": [
+        "binomial(0, 0) == 1",
+        "binomial(0, 1) == 0",
+        "binomial(4, 5) == 0",
+        "binomial(7, 0) == 1",
+        "binomial(7, 7) == 1",
+        "binomial(5, 2) == 10",
+        "binomial(8, 6) == 28",
+        "binomial(15, 7) == 6435",
+        "binomial(15, 14) == 15"
+      ],
+      "attempts": [
+        {
+          "code": "```rust\nconst fn binomial(n: u32, k: u32) -> u32 {\n    if k > n {\n        return 0;\n    }\n    let mut result = 1;\n    for i in 0..k {\n        result *= n - i;\n        result /= i + 1;\n    }\n    result\n}\n```",
+          "decodeSeconds": 1.994979877,
+          "error": "unsupported token \"for\"",
+          "firstToken": 0.680958666,
+          "passed": false,
+          "prompt": "You are a Rust programmer. Write only the requested stable Rust const fn. Keep the exact signature. Use simple scalar arithmetic, comparisons and if/else expressions. No arrays, sorting methods, collections, function calls, macros, iterators or for loops. If iteration is necessary, use a while loop with a separate mutable index starting at zero. Never modify an argument. Think through edge cases before writing the code.\n\nReturn the number of ways to choose k distinct items from n without regard to order. Return zero for k greater than n. Both arguments are at most 15.\nconst fn binomial(n: u32, k: u32) -> u32",
+          "promptTokens": 165,
+          "reused": 106,
+          "seconds": 2.7029453329999997,
+          "tokens": 76
+        },
+        {
+          "code": "```rust\nconst fn binomial(n: u32, k: u32) -> u32 {\n    if k > n {\n        return 0;\n    }\n\n    let mut counter = 0;\n    let mut i = n;\n    while i > 0 {\n        if i >= k {\n            counter += i;\n        }\n        i -= 1;\n    }\n    counter\n}\n```\n\nThis function calculates the binomial coefficient (n choose k) using a direct approach without using arrays or library functions. It iterates from `n` down to `k+1` and counts the number of times `i` is greater than or equal to `k`. The result is the binomial coefficient.",
+          "decodeSeconds": 3.417227711,
+          "error": "<anon>:3:15: error[E0080]: evaluation panicked: assertion failed: binomial(0, 0) == 1: evaluation of `_` failed here\n<anon>:6:15: error[E0080]: evaluation panicked: assertion failed: binomial(7, 0) == 1: evaluation of `_` failed here\n<anon>:7:15: error[E0080]: evaluation panicked: assertion failed: binomial(7, 7) == 1: evaluation of `_` failed here\n<anon>:8:15: error[E0080]: evaluation panicked: assertion failed: binomial(5, 2) == 10: evaluation of `_` failed here\n<anon>:9:15: error[E0080]: evaluation panicked: assertion failed: binomial(8, 6) == 28: evaluation of `_` failed here\n<anon>:10:15: error[E0080]: evaluation panicked: assertion failed: binomial(15, 7) == 6435: evaluation of `_` failed here\n<anon>:11:15: error[E0080]: evaluation panicked: assertion failed: binomial(15, 14) == 15: evaluation of `_` failed here\nerror: aborting due to 7 previous errors",
+          "firstToken": 0.634879292,
+          "passed": false,
+          "prompt": "Fill in this Rust code for a stable const fn. Answer with the complete function only. Use a simple efficient algorithm. Keep all data in integer variables. Prefer direct comparisons and if-else. For iteration, use an explicit mutable counter and a while loop. No arrays or library functions. Do not assign to arguments.\n\n// Return the number of ways to choose k distinct items from n without regard to order. Return zero for k greater than n. Both arguments are at most 15.\nconst fn binomial(n: u32, k: u32) -> u32 {",
+          "promptTokens": 149,
+          "reused": 89,
+          "seconds": 4.075737458,
+          "tokens": 149
+        }
+      ],
+      "checks": 9,
+      "name": "binomial",
+      "requirement": "Return the number of ways to choose k distinct items from n without regard to order. Return zero for k greater than n. Both arguments are at most 15.",
+      "signature": "const fn binomial(n: u32, k: u32) -> u32"
+    },
+    {
+      "assertions": [
+        "signed_byte(0) == 0",
+        "signed_byte(1) == 1",
+        "signed_byte(65) == 65",
+        "signed_byte(127) == 127",
+        "signed_byte(128) == -128",
+        "signed_byte(129) == -127",
+        "signed_byte(200) == -56",
+        "signed_byte(254) == -2",
+        "signed_byte(255) == -1"
+      ],
+      "attempts": [
+        {
+          "code": "```rust\nconst fn signed_byte(n: u8) -> i16 {\n    if n < 0 {\n        -(n as i16)\n    } else {\n        n as i16\n    }\n}\n```",
+          "decodeSeconds": 1.176684456,
+          "error": "<anon>:7:15: error[E0080]: evaluation panicked: assertion failed: signed_byte(128) == -128: evaluation of `_` failed here\n<anon>:8:15: error[E0080]: evaluation panicked: assertion failed: signed_byte(129) == -127: evaluation of `_` failed here\n<anon>:9:15: error[E0080]: evaluation panicked: assertion failed: signed_byte(200) == -56: evaluation of `_` failed here\n<anon>:10:15: error[E0080]: evaluation panicked: assertion failed: signed_byte(254) == -2: evaluation of `_` failed here\n<anon>:11:15: error[E0080]: evaluation panicked: assertion failed: signed_byte(255) == -1: evaluation of `_` failed here\nerror: aborting due to 5 previous errors",
+          "firstToken": 0.577447083,
+          "passed": false,
+          "prompt": "You are a Rust programmer. Write only the requested stable Rust const fn. Keep the exact signature. Use simple scalar arithmetic, comparisons and if/else expressions. No arrays, sorting methods, collections, function calls, macros, iterators or for loops. If iteration is necessary, use a while loop with a separate mutable index starting at zero. Never modify an argument. Think through edge cases before writing the code.\n\nInterpret n as an 8-bit signed two's complement integer, and return its value as an i16.\nconst fn signed_byte(n: u8) -> i16",
+          "promptTokens": 148,
+          "reused": 106,
+          "seconds": 1.780286292,
+          "tokens": 47
+        },
+        {
+          "code": "```rust\nconst fn signed_byte(n: u8) -> i16 {\n    let mut counter = 0;\n    while counter < 8 {\n        if n & (1 << (7 - counter)) != 0 {\n            return (1 << 15) - 1; // 2's complement representation of -1\n        }\n        counter += 1;\n    }\n    0 // If all bits are 0, return 0\n}\n```\n\nThis function interprets an 8-bit unsigned integer `n` as a 2's complement signed integer and returns its value as an `i16`. It iterates through each bit of the input, checking if the bit is set (1) and returns the corresponding 2's complement value. If all bits are 0, it returns 0.",
+          "decodeSeconds": 3.793979007,
+          "error": "<anon>:2:126: error: this arithmetic operation will overflow: attempt to compute `i16::MIN - 1_i16`, which would overflow\n<anon>:4:23: error[E0080]: attempt to compute `i16::MIN - 1_i16`, which would overflow: evaluation of `_` failed inside this call\n<anon>:5:23: error[E0080]: attempt to compute `i16::MIN - 1_i16`, which would overflow: evaluation of `_` failed inside this call\n<anon>:6:23: error[E0080]: attempt to compute `i16::MIN - 1_i16`, which would overflow: evaluation of `_` failed inside this call\n<anon>:7:23: error[E0080]: attempt to compute `i16::MIN - 1_i16`, which would overflow: evaluation of `_` failed inside this call\n<anon>:8:23: error[E0080]: attempt to compute `i16::MIN - 1_i16`, which would overflow: evaluation of `_` failed inside this call\n<anon>:9:23: error[E0080]: attempt to compute `i16::MIN - 1_i16`, which would overflow: evaluation of `_` failed inside this call\n<anon>:10:23: error[E0080]: attempt to compute `i16::MIN - 1_i16`, which would overflow: evaluation of `_` failed inside t",
+          "firstToken": 0.433058875,
+          "passed": false,
+          "prompt": "Fill in this Rust code for a stable const fn. Answer with the complete function only. Use a simple efficient algorithm. Keep all data in integer variables. Prefer direct comparisons and if-else. For iteration, use an explicit mutable counter and a while loop. No arrays or library functions. Do not assign to arguments.\n\n// Interpret n as an 8-bit signed two's complement integer, and return its value as an i16.\nconst fn signed_byte(n: u8) -> i16 {",
+          "promptTokens": 131,
+          "reused": 89,
+          "seconds": 4.257056541,
+          "tokens": 172
+        }
+      ],
+      "checks": 9,
+      "name": "signed_byte",
+      "requirement": "Interpret n as an 8-bit signed two's complement integer, and return its value as an i16.",
+      "signature": "const fn signed_byte(n: u8) -> i16"
+    },
+    {
+      "assertions": [
+        "page_count(0, 0) == 0",
+        "page_count(0, 10) == 0",
+        "page_count(10, 0) == 0",
+        "page_count(1, 10) == 1",
+        "page_count(10, 10) == 1",
+        "page_count(11, 10) == 2",
+        "page_count(123, 4) == 31",
+        "page_count(4294967295, 1) == 4294967295",
+        "page_count(4294967295, 2) == 2147483648",
+        "page_count(4294967295, 4294967295) == 1"
+      ],
+      "attempts": [
+        {
+          "code": "```rust\nconst fn page_count(items: u32, per_page: u32) -> u32 {\n    if items == 0 || per_page == 0 {\n        return 0;\n    }\n\n    let mut count = 0;\n    let mut index = 0;\n\n    while index < items {\n        count += 1;\n        index += per_page;\n    }\n\n    count\n}\n```",
+          "decodeSeconds": 5.81080454,
+          "error": "<anon>:2:143: error: constant evaluation is taking a long time\n<anon>:2:143: error: constant evaluation is taking a long time\nerror: aborting due to 2 previous errors",
+          "firstToken": 0.77285075,
+          "passed": false,
+          "prompt": "You are a Rust programmer. Write only the requested stable Rust const fn. Keep the exact signature. Use simple scalar arithmetic, comparisons and if/else expressions. No arrays, sorting methods, collections, function calls, macros, iterators or for loops. If iteration is necessary, use a while loop with a separate mutable index starting at zero. Never modify an argument. Think through edge cases before writing the code.\n\nReturn the number of pages needed, counting a partial page. Return zero if items or per_page is zero. Support the full u32 range without overflow.\nconst fn page_count(items: u32, per_page: u32) -> u32",
+          "promptTokens": 164,
+          "reused": 106,
+          "seconds": 6.608645375,
+          "tokens": 86
+        },
+        {
+          "code": "```rust\nconst fn page_count(items: u32, per_page: u32) -> u32 {\n    if items == 0 || per_page == 0 {\n        return 0;\n    }\n\n    let mut counter = 0;\n    let mut total_items = items;\n\n    while total_items >= per_page {\n        total_items -= per_page;\n        counter += 1;\n    }\n\n    counter\n}\n```\n\nThis function calculates the number of pages needed to distribute `items` items into `per_page` pages, counting a partial page if necessary. It returns zero if `items` or `per_page` is zero. The function supports the full range of `u32` values without overflow.",
+          "decodeSeconds": 3.520536371,
+          "error": "verification timed out",
+          "firstToken": 0.627064084,
+          "passed": false,
+          "prompt": "Fill in this Rust code for a stable const fn. Answer with the complete function only. Use a simple efficient algorithm. Keep all data in integer variables. Prefer direct comparisons and if-else. For iteration, use an explicit mutable counter and a while loop. No arrays or library functions. Do not assign to arguments.\n\n// Return the number of pages needed, counting a partial page. Return zero if items or per_page is zero. Support the full u32 range without overflow.\nconst fn page_count(items: u32, per_page: u32) -> u32 {",
+          "promptTokens": 148,
+          "reused": 89,
+          "seconds": 4.188345917,
+          "tokens": 149
+        }
+      ],
+      "checks": 10,
+      "name": "page_count",
+      "requirement": "Return the number of pages needed, counting a partial page. Return zero if items or per_page is zero. Support the full u32 range without overflow.",
+      "signature": "const fn page_count(items: u32, per_page: u32) -> u32"
+    },
+    {
+      "assertions": [
+        "clock_shift(0, 0) == 0",
+        "clock_shift(0, -1) == 1439",
+        "clock_shift(1439, 1) == 0",
+        "clock_shift(75, -90) == 1425",
+        "clock_shift(120, 90) == 210",
+        "clock_shift(15, -15) == 0",
+        "clock_shift(800, -1440) == 800",
+        "clock_shift(1439, 2881) == 0",
+        "clock_shift(0, -10000) == 80",
+        "clock_shift(0, 10000) == 1360"
+      ],
+      "attempts": [
+        {
+          "code": "```rust\nconst fn clock_shift(minute: i32, delta: i32) -> i32 {\n    let mut new_minute = minute + delta;\n    if new_minute >= 1440 {\n        new_minute -= 1440;\n    } else if new_minute < 0 {\n        new_minute += 1440;\n    }\n    new_minute\n}\n```",
+          "decodeSeconds": 2.153528244,
+          "error": "<anon>:10:15: error[E0080]: evaluation panicked: assertion failed: clock_shift(1439, 2881) == 0: evaluation of `_` failed here\n<anon>:11:15: error[E0080]: evaluation panicked: assertion failed: clock_shift(0, -10000) == 80: evaluation of `_` failed here\n<anon>:12:15: error[E0080]: evaluation panicked: assertion failed: clock_shift(0, 10000) == 1360: evaluation of `_` failed here\nerror: aborting due to 3 previous errors",
+          "firstToken": 1.299074834,
+          "passed": false,
+          "prompt": "You are a Rust programmer. Write only the requested stable Rust const fn. Keep the exact signature. Use simple scalar arithmetic, comparisons and if/else expressions. No arrays, sorting methods, collections, function calls, macros, iterators or for loops. If iteration is necessary, use a while loop with a separate mutable index starting at zero. Never modify an argument. Think through edge cases before writing the code.\n\nAdd delta minutes to a 24-hour clock and return the new minute of the day in 0 through 1439. The starting minute is valid. Delta ranges from -10000 to 10000, so wrap in both directions across multiple days.\nconst fn clock_shift(minute: i32, delta: i32) -> i32",
+          "promptTokens": 192,
+          "reused": 106,
+          "seconds": 3.477638291,
+          "tokens": 84
+        },
+        {
+          "code": "```rust\nconst fn clock_shift(minute: i32, delta: i32) -> i32 {\n    let mut counter = 0;\n    let mut new_minute = minute;\n\n    while counter < 1440 {\n        if new_minute >= 1440 {\n            new_minute -= 1440;\n        } else if new_minute < 0 {\n            new_minute += 1440;\n        }\n\n        if new_minute == minute {\n            return new_minute;\n        }\n\n        counter += 1;\n        new_minute += delta;\n    }\n\n    new_minute\n}\n```\n\nThis function uses a counter to iterate through the 24-hour clock, adjusting the `new_minute` by adding the `delta` each time. It checks if `new_minute` has wrapped around the clock and adjusts accordingly. The function returns the new minute of the day when it finds a match with the original `minute`.",
+          "decodeSeconds": 7.409242961,
+          "error": "<anon>:4:15: error[E0080]: evaluation panicked: assertion failed: clock_shift(0, -1) == 1439: evaluation of `_` failed here\n<anon>:5:15: error[E0080]: evaluation panicked: assertion failed: clock_shift(1439, 1) == 0: evaluation of `_` failed here\n<anon>:6:15: error[E0080]: evaluation panicked: assertion failed: clock_shift(75, -90) == 1425: evaluation of `_` failed here\n<anon>:7:15: error[E0080]: evaluation panicked: assertion failed: clock_shift(120, 90) == 210: evaluation of `_` failed here\n<anon>:8:15: error[E0080]: evaluation panicked: assertion failed: clock_shift(15, -15) == 0: evaluation of `_` failed here\n<anon>:10:15: error[E0080]: evaluation panicked: assertion failed: clock_shift(1439, 2881) == 0: evaluation of `_` failed here\n<anon>:11:15: error[E0080]: evaluation panicked: assertion failed: clock_shift(0, -10000) == 80: evaluation of `_` failed here\n<anon>:12:15: error[E0080]: evaluation panicked: assertion failed: clock_shift(0, 10000) == 1360: evaluation of `_` failed here\nerror: aborting due t",
+          "firstToken": 4.252477042,
+          "passed": false,
+          "prompt": "Fill in this Rust code for a stable const fn. Answer with the complete function only. Use a simple efficient algorithm. Keep all data in integer variables. Prefer direct comparisons and if-else. For iteration, use an explicit mutable counter and a while loop. No arrays or library functions. Do not assign to arguments.\n\n// Add delta minutes to a 24-hour clock and return the new minute of the day in 0 through 1439. The starting minute is valid. Delta ranges from -10000 to 10000, so wrap in both directions across multiple days.\nconst fn clock_shift(minute: i32, delta: i32) -> i32 {",
+          "promptTokens": 176,
+          "reused": 89,
+          "seconds": 11.687574125,
+          "tokens": 195
+        }
+      ],
+      "checks": 10,
+      "name": "clock_shift",
+      "requirement": "Add delta minutes to a 24-hour clock and return the new minute of the day in 0 through 1439. The starting minute is valid. Delta ranges from -10000 to 10000, so wrap in both directions across multiple days.",
+      "signature": "const fn clock_shift(minute: i32, delta: i32) -> i32"
+    },
+    {
+      "assertions": [
+        "overlaps(10, 20, 15, 25)",
+        "overlaps(15, 25, 10, 20)",
+        "overlaps(10, 20, 10, 20)",
+        "overlaps(5, 35, 10, 15)",
+        "!overlaps(10, 15, 15, 20)",
+        "!overlaps(15, 20, 10, 15)",
+        "!overlaps(1, 3, 4, 6)",
+        "!overlaps(5, 5, 1, 10)",
+        "!overlaps(1, 10, 7, 3)",
+        "overlaps(0, 4294967295, 4294967294, 4294967295)"
+      ],
+      "attempts": [
+        {
+          "code": "```rust\nconst fn overlaps(start_a: u32, end_a: u32, start_b: u32, end_b: u32) -> bool {\n    if start_a <= end_b || start_b <= end_a {\n        false\n    } else {\n        true\n    }\n}\n```",
+          "decodeSeconds": 1.915142868,
+          "error": "<anon>:3:15: error[E0080]: evaluation panicked: assertion failed: overlaps(10, 20, 15, 25): evaluation of `_` failed here\n<anon>:4:15: error[E0080]: evaluation panicked: assertion failed: overlaps(15, 25, 10, 20): evaluation of `_` failed here\n<anon>:5:15: error[E0080]: evaluation panicked: assertion failed: overlaps(10, 20, 10, 20): evaluation of `_` failed here\n<anon>:6:15: error[E0080]: evaluation panicked: assertion failed: overlaps(5, 35, 10, 15): evaluation of `_` failed here\n<anon>:12:15: error[E0080]: evaluation panicked: assertion failed: overlaps(0, 4294967295, 4294967294, 4294967295): evaluation of `_` failed here\nerror: aborting due to 5 previous errors",
+          "firstToken": 0.912151333,
+          "passed": false,
+          "prompt": "You are a Rust programmer. Write only the requested stable Rust const fn. Keep the exact signature. Use simple scalar arithmetic, comparisons and if/else expressions. No arrays, sorting methods, collections, function calls, macros, iterators or for loops. If iteration is necessary, use a while loop with a separate mutable index starting at zero. Never modify an argument. Think through edge cases before writing the code.\n\nReturn whether two meetings overlap for a positive duration. Meetings include the start and exclude the end. Touching endpoints do not overlap. Return false if either meeting has end less than or equal to start.\nconst fn overlaps(start_a: u32, end_a: u32, start_b: u32, end_b: u32) -> bool",
+          "promptTokens": 184,
+          "reused": 106,
+          "seconds": 2.863122875,
+          "tokens": 65
+        },
+        {
+          "code": "```rust\nconst fn overlaps(start_a: u32, end_a: u32, start_b: u32, end_b: u32) -> bool {\n    let mut counter = 0;\n    while counter < 2 {\n        if start_a <= end_b && start_b <= end_a {\n            return true;\n        }\n        if start_a <= end_b {\n            counter += 1;\n        }\n        if start_b <= end_a {\n            counter += 1;\n        }\n    }\n    false\n}\n```",
+          "decodeSeconds": 3.151157251,
+          "error": "<anon>:7:15: error[E0080]: evaluation panicked: assertion failed: !overlaps(10, 15, 15, 20): evaluation of `_` failed here\n<anon>:8:15: error[E0080]: evaluation panicked: assertion failed: !overlaps(15, 20, 10, 15): evaluation of `_` failed here\n<anon>:10:15: error[E0080]: evaluation panicked: assertion failed: !overlaps(5, 5, 1, 10): evaluation of `_` failed here\n<anon>:11:15: error[E0080]: evaluation panicked: assertion failed: !overlaps(1, 10, 7, 3): evaluation of `_` failed here\nerror: aborting due to 4 previous errors",
+          "firstToken": 1.08250375,
+          "passed": false,
+          "prompt": "Fill in this Rust code for a stable const fn. Answer with the complete function only. Use a simple efficient algorithm. Keep all data in integer variables. Prefer direct comparisons and if-else. For iteration, use an explicit mutable counter and a while loop. No arrays or library functions. Do not assign to arguments.\n\n// Return whether two meetings overlap for a positive duration. Meetings include the start and exclude the end. Touching endpoints do not overlap. Return false if either meeting has end less than or equal to start.\nconst fn overlaps(start_a: u32, end_a: u32, start_b: u32, end_b: u32) -> bool {",
+          "promptTokens": 168,
+          "reused": 89,
+          "seconds": 4.256753375,
+          "tokens": 111
+        }
+      ],
+      "checks": 10,
+      "name": "overlaps",
+      "requirement": "Return whether two meetings overlap for a positive duration. Meetings include the start and exclude the end. Touching endpoints do not overlap. Return false if either meeting has end less than or equal to start.",
+      "signature": "const fn overlaps(start_a: u32, end_a: u32, start_b: u32, end_b: u32) -> bool"
+    },
+    {
+      "assertions": [
+        "parking_fee(0) == 0",
+        "parking_fee(14) == 0",
+        "parking_fee(15) == 0",
+        "parking_fee(16) == 125",
+        "parking_fee(45) == 125",
+        "parking_fee(46) == 250",
+        "parking_fee(75) == 250",
+        "parking_fee(225) == 875",
+        "parking_fee(226) == 1000",
+        "parking_fee(1440) == 1000"
+      ],
+      "attempts": [
+        {
+          "code": "```rust\nconst fn parking_fee(minutes: u32) -> u32 {\n    if minutes <= 15 {\n        0\n    } else {\n        let mut total = 0;\n        let mut current_minutes = minutes;\n        while current_minutes >= 30 {\n            total += 125;\n            current_minutes -= 30;\n        }\n        total\n    }\n}\n```",
+          "decodeSeconds": 2.090388129,
+          "error": "<anon>:6:15: error[E0080]: evaluation panicked: assertion failed: parking_fee(16) == 125: evaluation of `_` failed here\n<anon>:8:15: error[E0080]: evaluation panicked: assertion failed: parking_fee(46) == 250: evaluation of `_` failed here\n<anon>:11:15: error[E0080]: evaluation panicked: assertion failed: parking_fee(226) == 1000: evaluation of `_` failed here\n<anon>:12:15: error[E0080]: evaluation panicked: assertion failed: parking_fee(1440) == 1000: evaluation of `_` failed here\nerror: aborting due to 4 previous errors",
+          "firstToken": 1.164705292,
+          "passed": false,
+          "prompt": "You are a Rust programmer. Write only the requested stable Rust const fn. Keep the exact signature. Use simple scalar arithmetic, comparisons and if/else expressions. No arrays, sorting methods, collections, function calls, macros, iterators or for loops. If iteration is necessary, use a while loop with a separate mutable index starting at zero. Never modify an argument. Think through edge cases before writing the code.\n\nReturn a parking charge in cents for a stay of 0 through 1440 minutes. The first 15 minutes are free. Each started 30-minute block after that costs 125 cents. Cap the total at 1000 cents.\nconst fn parking_fee(minutes: u32) -> u32",
+          "promptTokens": 181,
+          "reused": 107,
+          "seconds": 3.279158709,
+          "tokens": 84
+        },
+        {
+          "code": "```rust\nconst fn parking_fee(minutes: u32) -> u32 {\n    let mut total = 0;\n    let mut counter = 0;\n\n    while counter < minutes {\n        if counter < 15 {\n            total += 0;\n        } else if counter < 180 {\n            total += 125;\n        } else {\n            total += 125;\n        }\n        counter += 30;\n    }\n\n    total\n}\n```\n\nThis function calculates the parking fee based on the given algorithm. It iterates through the minutes, adding the appropriate fee for each 30-minute block, and stops when the total reaches 1000 cents.",
+          "decodeSeconds": 3.237562172,
+          "error": "<anon>:6:15: error[E0080]: evaluation panicked: assertion failed: parking_fee(16) == 125: evaluation of `_` failed here\n<anon>:8:15: error[E0080]: evaluation panicked: assertion failed: parking_fee(46) == 250: evaluation of `_` failed here\n<anon>:11:15: error[E0080]: evaluation panicked: assertion failed: parking_fee(226) == 1000: evaluation of `_` failed here\n<anon>:12:15: error[E0080]: evaluation panicked: assertion failed: parking_fee(1440) == 1000: evaluation of `_` failed here\nerror: aborting due to 4 previous errors",
+          "firstToken": 0.8004025,
+          "passed": false,
+          "prompt": "Fill in this Rust code for a stable const fn. Answer with the complete function only. Use a simple efficient algorithm. Keep all data in integer variables. Prefer direct comparisons and if-else. For iteration, use an explicit mutable counter and a while loop. No arrays or library functions. Do not assign to arguments.\n\n// Return a parking charge in cents for a stay of 0 through 1440 minutes. The first 15 minutes are free. Each started 30-minute block after that costs 125 cents. Cap the total at 1000 cents.\nconst fn parking_fee(minutes: u32) -> u32 {",
+          "promptTokens": 165,
+          "reused": 90,
+          "seconds": 4.064231459,
+          "tokens": 146
+        }
+      ],
+      "checks": 10,
+      "name": "parking_fee",
+      "requirement": "Return a parking charge in cents for a stay of 0 through 1440 minutes. The first 15 minutes are free. Each started 30-minute block after that costs 125 cents. Cap the total at 1000 cents.",
+      "signature": "const fn parking_fee(minutes: u32) -> u32"
+    },
+    {
+      "assertions": [
+        "hex_value(47) == -1",
+        "hex_value(48) == 0",
+        "hex_value(57) == 9",
+        "hex_value(58) == -1",
+        "hex_value(65) == 10",
+        "hex_value(70) == 15",
+        "hex_value(71) == -1",
+        "hex_value(97) == 10",
+        "hex_value(102) == 15",
+        "hex_value(255) == -1"
+      ],
+      "attempts": [
+        {
+          "code": "```rust\nconst fn hex_value(byte: u8) -> i32 {\n    if byte >= 48 && byte <= 57 {\n        byte - 48\n    } else if byte >= 65 && byte <= 72 {\n        byte - 55\n    } else if byte >= 97 && byte <= 104 {\n        byte - 87\n    } else {\n        -1\n    }\n}\n```",
+          "decodeSeconds": 2.364308912,
+          "error": "<anon>:2:69: error[E0308]: mismatched types: expected `i32`, found `u8`\n<anon>:2:116: error[E0308]: mismatched types: expected `i32`, found `u8`\n<anon>:2:164: error[E0308]: mismatched types: expected `i32`, found `u8`\nerror: aborting due to 3 previous errors",
+          "firstToken": 0.64855925,
+          "passed": false,
+          "prompt": "You are a Rust programmer. Write only the requested stable Rust const fn. Keep the exact signature. Use simple scalar arithmetic, comparisons and if/else expressions. No arrays, sorting methods, collections, function calls, macros, iterators or for loops. If iteration is necessary, use a while loop with a separate mutable index starting at zero. Never modify an argument. Think through edge cases before writing the code.\n\nDecode one ASCII hexadecimal digit to its integer value from 0 through 15. Accept both letter cases. Return -1 for any other byte. Use numeric ASCII codes.\nconst fn hex_value(byte: u8) -> i32",
+          "promptTokens": 159,
+          "reused": 106,
+          "seconds": 3.036243625,
+          "tokens": 97
+        },
+        {
+          "code": "```rust\nconst fn hex_value(byte: u8) -> i32 {\n    if byte >= '0' as u8 && byte <= '9' as u8 {\n        byte - '0' as u8\n    } else if byte >= 'a' as u8 && byte <= 'f' as u8 {\n        byte - 'a' as u8 + 10\n    } else if byte >= 'A' as u8 && byte <= 'F' as u8 {\n        byte - 'A' as u8 + 10\n    } else {\n        -1\n    }\n}\n```",
+          "decodeSeconds": 2.8009967,
+          "error": "unsupported token \"'\"",
+          "firstToken": 0.55357725,
+          "passed": false,
+          "prompt": "Fill in this Rust code for a stable const fn. Answer with the complete function only. Use a simple efficient algorithm. Keep all data in integer variables. Prefer direct comparisons and if-else. For iteration, use an explicit mutable counter and a while loop. No arrays or library functions. Do not assign to arguments.\n\n// Decode one ASCII hexadecimal digit to its integer value from 0 through 15. Accept both letter cases. Return -1 for any other byte. Use numeric ASCII codes.\nconst fn hex_value(byte: u8) -> i32 {",
+          "promptTokens": 143,
+          "reused": 89,
+          "seconds": 3.376766083,
+          "tokens": 131
+        }
+      ],
+      "checks": 10,
+      "name": "hex_value",
+      "requirement": "Decode one ASCII hexadecimal digit to its integer value from 0 through 15. Accept both letter cases. Return -1 for any other byte. Use numeric ASCII codes.",
+      "signature": "const fn hex_value(byte: u8) -> i32"
+    },
+    {
+      "assertions": [
+        "days_in_month(2025, 0) == 0",
+        "days_in_month(2025, 13) == 0",
+        "days_in_month(1, 1) == 31",
+        "days_in_month(1900, 2) == 28",
+        "days_in_month(2000, 2) == 29",
+        "days_in_month(2024, 2) == 29",
+        "days_in_month(2025, 2) == 28",
+        "days_in_month(2025, 4) == 30",
+        "days_in_month(2025, 8) == 31",
+        "days_in_month(9999, 11) == 30"
+      ],
+      "attempts": [
+        {
+          "code": "```rust\nconst fn days_in_month(year: u32, month: u32) -> u32 {\n    if month < 1 || month > 12 {\n        0\n    } else {\n        let mut days = 0;\n        let mut month = month;\n        while month > 0 {\n            days += 31;\n            if month == 2 {\n                days += 28;\n            } else if month == 4 || month == 6 || month == 9 || month == 11 {\n                days += 30;\n            }\n            month -= 1;\n        }\n        days\n    }\n}\n```",
+          "decodeSeconds": 3.497405082,
+          "error": "<anon>:6:15: error[E0080]: evaluation panicked: assertion failed: days_in_month(1900, 2) == 28: evaluation of `_` failed here\n<anon>:7:15: error[E0080]: evaluation panicked: assertion failed: days_in_month(2000, 2) == 29: evaluation of `_` failed here\n<anon>:8:15: error[E0080]: evaluation panicked: assertion failed: days_in_month(2024, 2) == 29: evaluation of `_` failed here\n<anon>:9:15: error[E0080]: evaluation panicked: assertion failed: days_in_month(2025, 2) == 28: evaluation of `_` failed here\n<anon>:10:15: error[E0080]: evaluation panicked: assertion failed: days_in_month(2025, 4) == 30: evaluation of `_` failed here\n<anon>:11:15: error[E0080]: evaluation panicked: assertion failed: days_in_month(2025, 8) == 31: evaluation of `_` failed here\n<anon>:12:15: error[E0080]: evaluation panicked: assertion failed: days_in_month(9999, 11) == 30: evaluation of `_` failed here\nerror: aborting due to 7 previous errors",
+          "firstToken": 0.810564958,
+          "passed": false,
+          "prompt": "You are a Rust programmer. Write only the requested stable Rust const fn. Keep the exact signature. Use simple scalar arithmetic, comparisons and if/else expressions. No arrays, sorting methods, collections, function calls, macros, iterators or for loops. If iteration is necessary, use a while loop with a separate mutable index starting at zero. Never modify an argument. Think through edge cases before writing the code.\n\nReturn the number of days in the given Gregorian month, with January numbered 1. Return zero for an invalid month. The year is between 1 and 9999 inclusive.\nconst fn days_in_month(year: u32, month: u32) -> u32",
+          "promptTokens": 171,
+          "reused": 106,
+          "seconds": 4.332706291,
+          "tokens": 138
+        },
+        {
+          "code": "```rust\nconst fn days_in_month(year: u32, month: u32) -> u32 {\n    let mut counter = 0;\n    let mut month = month;\n\n    while month > 0 {\n        if month == 2 {\n            if year % 400 == 0 || (year % 100 != 0 && year % 4 == 0) {\n                counter += 29;\n            } else {\n                counter += 28;\n            }\n        } else if month == 4 || month == 6 || month == 9 || month == 11 {\n            counter += 30;\n        } else {\n            counter += 31;\n        }\n        month -= 1;\n    }\n\n    counter\n}\n```\n\nThis function calculates the number of days in a given Gregorian month by iterating through each month and adjusting the counter based on the month's number and whether it is February. It uses direct comparisons and if-else statements to handle different cases for February and other months. The counter is updated in each iteration until the month is exhausted.",
+          "decodeSeconds": 5.672582579,
+          "error": "<anon>:4:15: error[E0080]: evaluation panicked: assertion failed: days_in_month(2025, 13) == 0: evaluation of `_` failed here\n<anon>:6:15: error[E0080]: evaluation panicked: assertion failed: days_in_month(1900, 2) == 28: evaluation of `_` failed here\n<anon>:7:15: error[E0080]: evaluation panicked: assertion failed: days_in_month(2000, 2) == 29: evaluation of `_` failed here\n<anon>:8:15: error[E0080]: evaluation panicked: assertion failed: days_in_month(2024, 2) == 29: evaluation of `_` failed here\n<anon>:9:15: error[E0080]: evaluation panicked: assertion failed: days_in_month(2025, 2) == 28: evaluation of `_` failed here\n<anon>:10:15: error[E0080]: evaluation panicked: assertion failed: days_in_month(2025, 4) == 30: evaluation of `_` failed here\n<anon>:11:15: error[E0080]: evaluation panicked: assertion failed: days_in_month(2025, 8) == 31: evaluation of `_` failed here\n<anon>:12:15: error[E0080]: evaluation panicked: assertion failed: days_in_month(9999, 11) == 30: evaluation of `_` failed here\nerror: abort",
+          "firstToken": 0.715625084,
+          "passed": false,
+          "prompt": "Fill in this Rust code for a stable const fn. Answer with the complete function only. Use a simple efficient algorithm. Keep all data in integer variables. Prefer direct comparisons and if-else. For iteration, use an explicit mutable counter and a while loop. No arrays or library functions. Do not assign to arguments.\n\n// Return the number of days in the given Gregorian month, with January numbered 1. Return zero for an invalid month. The year is between 1 and 9999 inclusive.\nconst fn days_in_month(year: u32, month: u32) -> u32 {",
+          "promptTokens": 155,
+          "reused": 89,
+          "seconds": 6.414217167,
+          "tokens": 231
+        }
+      ],
+      "checks": 10,
+      "name": "days_in_month",
+      "requirement": "Return the number of days in the given Gregorian month, with January numbered 1. Return zero for an invalid month. The year is between 1 and 9999 inclusive.",
+      "signature": "const fn days_in_month(year: u32, month: u32) -> u32"
+    },
+    {
+      "assertions": [
+        "retry_wait(0) == 0",
+        "retry_wait(1) == 250",
+        "retry_wait(2) == 500",
+        "retry_wait(3) == 1000",
+        "retry_wait(6) == 8000",
+        "retry_wait(7) == 16000",
+        "retry_wait(8) == 30000",
+        "retry_wait(9) == 30000",
+        "retry_wait(32) == 30000",
+        "retry_wait(4294967295) == 30000"
+      ],
+      "attempts": [
+        {
+          "code": "```rust\nconst fn retry_wait(retry: u32) -> u32 {\n    if retry == 0 {\n        0\n    } else {\n        let mut delay = 250;\n        while retry > 1 {\n            delay *= 2;\n            if delay > 30000 {\n                delay = 30000;\n            }\n            retry -= 1;\n        }\n        delay\n    }\n}\n```",
+          "decodeSeconds": 2.214835247,
+          "error": "<anon>:2:159: error[E0384]: cannot assign to immutable argument `retry`: cannot assign to immutable argument\nerror: aborting due to 1 previous error",
+          "firstToken": 0.858742708,
+          "passed": false,
+          "prompt": "You are a Rust programmer. Write only the requested stable Rust const fn. Keep the exact signature. Use simple scalar arithmetic, comparisons and if/else expressions. No arrays, sorting methods, collections, function calls, macros, iterators or for loops. If iteration is necessary, use a while loop with a separate mutable index starting at zero. Never modify an argument. Think through edge cases before writing the code.\n\nReturn an exponential retry delay in milliseconds. Retry 0 has no delay. Retry 1 waits 250 milliseconds. Double the previous delay for each later retry, capped at 30000 milliseconds. Handle even the largest u32 retry efficiently.\nconst fn retry_wait(retry: u32) -> u32",
+          "promptTokens": 180,
+          "reused": 107,
+          "seconds": 3.101919334,
+          "tokens": 95
+        },
+        {
+          "code": "```rust\nconst fn retry_wait(retry: u32) -> u32 {\n    let mut delay = 250;\n    let mut counter = 1;\n\n    while counter <= retry {\n        if counter == retry {\n            break;\n        }\n        delay *= 2;\n        if delay > 30000 {\n            delay = 30000;\n        }\n        counter += 1;\n    }\n\n    delay\n}\n```\n\nThis function calculates the exponential retry delay in milliseconds based on the given `retry` value. It iterates through the retries, doubling the delay for each retry until the delay exceeds 30000 milliseconds, at which point it caps the delay at 30000 milliseconds. The delay is returned as an integer.",
+          "decodeSeconds": 3.9919587549999997,
+          "error": "<anon>:3:15: error[E0080]: evaluation panicked: assertion failed: retry_wait(0) == 0: evaluation of `_` failed here\n<anon>:2:86: error: constant evaluation is taking a long time\nerror: aborting due to 2 previous errors",
+          "firstToken": 0.8142175,
+          "passed": false,
+          "prompt": "Fill in this Rust code for a stable const fn. Answer with the complete function only. Use a simple efficient algorithm. Keep all data in integer variables. Prefer direct comparisons and if-else. For iteration, use an explicit mutable counter and a while loop. No arrays or library functions. Do not assign to arguments.\n\n// Return an exponential retry delay in milliseconds. Retry 0 has no delay. Retry 1 waits 250 milliseconds. Double the previous delay for each later retry, capped at 30000 milliseconds. Handle even the largest u32 retry efficiently.\nconst fn retry_wait(retry: u32) -> u32 {",
+          "promptTokens": 164,
+          "reused": 90,
+          "seconds": 4.8323093329999995,
+          "tokens": 164
+        }
+      ],
+      "checks": 10,
+      "name": "retry_wait",
+      "requirement": "Return an exponential retry delay in milliseconds. Retry 0 has no delay. Retry 1 waits 250 milliseconds. Double the previous delay for each later retry, capped at 30000 milliseconds. Handle even the largest u32 retry efficiently.",
+      "signature": "const fn retry_wait(retry: u32) -> u32"
+    },
+    {
+      "assertions": [
+        "http_class(0) == 0",
+        "http_class(99) == 0",
+        "http_class(100) == 1",
+        "http_class(204) == 2",
+        "http_class(301) == 3",
+        "http_class(429) == 4",
+        "http_class(500) == 5",
+        "http_class(599) == 5",
+        "http_class(600) == 0",
+        "http_class(65535) == 0"
+      ],
+      "attempts": [
+        {
+          "code": "```rust\nconst fn http_class(status: u16) -> u16 {\n    if status >= 100 && status <= 199 {\n        1\n    } else if status >= 200 && status <= 299 {\n        2\n    } else if status >= 300 && status <= 399 {\n        3\n    } else if status >= 400 && status <= 499 {\n        4\n    } else if status >= 500 && status <= 599 {\n        5\n    } else {\n        0\n    }\n}\n```",
+          "decodeSeconds": 3.344853869,
+          "error": null,
+          "firstToken": 0.597673417,
+          "passed": true,
+          "prompt": "You are a Rust programmer. Write only the requested stable Rust const fn. Keep the exact signature. Use simple scalar arithmetic, comparisons and if/else expressions. No arrays, sorting methods, collections, function calls, macros, iterators or for loops. If iteration is necessary, use a while loop with a separate mutable index starting at zero. Never modify an argument. Think through edge cases before writing the code.\n\nClassify HTTP status codes from 100 through 599 by returning the hundreds digit, 1 through 5. Return zero for every status outside this range.\nconst fn http_class(status: u16) -> u16",
+          "promptTokens": 161,
+          "reused": 106,
+          "seconds": 3.965726042,
+          "tokens": 138
+        }
+      ],
+      "checks": 10,
+      "name": "http_class",
+      "requirement": "Classify HTTP status codes from 100 through 599 by returning the hundreds digit, 1 through 5. Return zero for every status outside this range.",
+      "signature": "const fn http_class(status: u16) -> u16"
+    },
+    {
+      "assertions": [
+        "in_circle(0, 0, 0)",
+        "!in_circle(0, 0, -1)",
+        "!in_circle(1, 0, 0)",
+        "in_circle(3, 4, 5)",
+        "in_circle(-4, -3, 5)",
+        "!in_circle(4, 4, 5)",
+        "in_circle(-8, 2, 9)",
+        "in_circle(0, -50000, 50000)",
+        "in_circle(30000, 40000, 50000)",
+        "!in_circle(50000, 50000, 50000)"
+      ],
+      "attempts": [
+        {
+          "code": "```rust\nconst fn in_circle(x: i32, y: i32, radius: i32) -> bool {\n    if radius < 0 {\n        return false;\n    }\n    let distance_squared = x.pow(2) + y.pow(2);\n    distance_squared <= radius.pow(2)\n}\n```",
+          "decodeSeconds": 2.202635246,
+          "error": "<anon>:10:23: error[E0080]: attempt to compute `-50000_i32 * -50000_i32`, which would overflow: evaluation of `_` failed inside this call\n<anon>:11:23: error[E0080]: attempt to compute `900000000_i32 + 1600000000_i32`, which would overflow: evaluation of `_` failed inside this call\n<anon>:12:24: error[E0080]: attempt to compute `50000_i32 * 50000_i32`, which would overflow: evaluation of `_` failed inside this call\nerror: aborting due to 3 previous errors",
+          "firstToken": 0.994804375,
+          "passed": false,
+          "prompt": "You are a Rust programmer. Write only the requested stable Rust const fn. Keep the exact signature. Use simple scalar arithmetic, comparisons and if/else expressions. No arrays, sorting methods, collections, function calls, macros, iterators or for loops. If iteration is necessary, use a while loop with a separate mutable index starting at zero. Never modify an argument. Think through edge cases before writing the code.\n\nReturn whether the point (x, y) lies inside or on a circle centered at the origin. A negative radius is invalid and returns false. All three arguments range from -50000 through 50000. Avoid overflow.\nconst fn in_circle(x: i32, y: i32, radius: i32) -> bool",
+          "promptTokens": 186,
+          "reused": 106,
+          "seconds": 3.272295541,
+          "tokens": 68
+        },
+        {
+          "code": "```rust\nconst fn in_circle(x: i32, y: i32, radius: i32) -> bool {\n    let mut counter = 0;\n    while counter < 4 {\n        if x * x + y * y > radius * radius {\n            return false;\n        }\n        counter += 1;\n    }\n    true\n}\n```\n\nThis function checks if a point (x, y) lies inside or on a circle centered at the origin with a given radius. It uses a while loop to iterate four times, checking if the point is outside the circle in each iteration. If the point is inside or on the circle, the function returns true. If the point is outside the circle after four iterations, the function returns false.",
+          "decodeSeconds": 3.841842883,
+          "error": "<anon>:4:15: error[E0080]: evaluation panicked: assertion failed: !in_circle(0, 0, -1): evaluation of `_` failed here\n<anon>:10:23: error[E0080]: attempt to compute `-50000_i32 * -50000_i32`, which would overflow: evaluation of `_` failed inside this call\n<anon>:11:23: error[E0080]: attempt to compute `900000000_i32 + 1600000000_i32`, which would overflow: evaluation of `_` failed inside this call\n<anon>:12:24: error[E0080]: attempt to compute `50000_i32 * 50000_i32`, which would overflow: evaluation of `_` failed inside this call\nerror: aborting due to 4 previous errors",
+          "firstToken": 0.86660625,
+          "passed": false,
+          "prompt": "Fill in this Rust code for a stable const fn. Answer with the complete function only. Use a simple efficient algorithm. Keep all data in integer variables. Prefer direct comparisons and if-else. For iteration, use an explicit mutable counter and a while loop. No arrays or library functions. Do not assign to arguments.\n\n// Return whether the point (x, y) lies inside or on a circle centered at the origin. A negative radius is invalid and returns false. All three arguments range from -50000 through 50000. Avoid overflow.\nconst fn in_circle(x: i32, y: i32, radius: i32) -> bool {",
+          "promptTokens": 170,
+          "reused": 90,
+          "seconds": 4.738631542,
+          "tokens": 156
+        }
+      ],
+      "checks": 10,
+      "name": "in_circle",
+      "requirement": "Return whether the point (x, y) lies inside or on a circle centered at the origin. A negative radius is invalid and returns false. All three arguments range from -50000 through 50000. Avoid overflow.",
+      "signature": "const fn in_circle(x: i32, y: i32, radius: i32) -> bool"
+    },
+    {
+      "assertions": [
+        "fits_window(0, 0, 0)",
+        "!fits_window(0, 1, 0)",
+        "fits_window(0, 10, 10)",
+        "fits_window(4, 6, 10)",
+        "!fits_window(4, 7, 10)",
+        "fits_window(10, 0, 10)",
+        "!fits_window(11, 0, 10)",
+        "fits_window(4294967295, 0, 4294967295)",
+        "!fits_window(4294967295, 1, 4294967295)",
+        "!fits_window(2, 4294967295, 20)"
+      ],
+      "attempts": [
+        {
+          "code": "```rust\nconst fn fits_window(offset: u32, length: u32, capacity: u32) -> bool {\n    if offset >= capacity {\n        return false;\n    }\n    if offset + length > capacity {\n        return false;\n    }\n    true\n}\n```",
+          "decodeSeconds": 1.676859203,
+          "error": "<anon>:3:15: error[E0080]: evaluation panicked: assertion failed: fits_window(0, 0, 0): evaluation of `_` failed here\n<anon>:8:15: error[E0080]: evaluation panicked: assertion failed: fits_window(10, 0, 10): evaluation of `_` failed here\n<anon>:10:15: error[E0080]: evaluation panicked: assertion failed: fits_window(4294967295, 0, 4294967295): evaluation of `_` failed here\n<anon>:12:24: error[E0080]: attempt to compute `2_u32 + u32::MAX`, which would overflow: evaluation of `_` failed inside this call\nerror: aborting due to 4 previous errors",
+          "firstToken": 1.201196583,
+          "passed": false,
+          "prompt": "You are a Rust programmer. Write only the requested stable Rust const fn. Keep the exact signature. Use simple scalar arithmetic, comparisons and if/else expressions. No arrays, sorting methods, collections, function calls, macros, iterators or for loops. If iteration is necessary, use a while loop with a separate mutable index starting at zero. Never modify an argument. Think through edge cases before writing the code.\n\nA buffer has capacity bytes. Return whether a read of length bytes starting at the zero-based offset fits completely. A zero-length read at the end is valid. An offset beyond the end is always invalid. Support all u32 values without overflow.\nconst fn fits_window(offset: u32, length: u32, capacity: u32) -> bool",
+          "promptTokens": 185,
+          "reused": 106,
+          "seconds": 2.906037334,
+          "tokens": 59
+        },
+        {
+          "code": "```rust\nconst fn fits_window(offset: u32, length: u32, capacity: u32) -> bool {\n    let mut counter = 0;\n    while counter < length {\n        if offset + counter >= capacity {\n            return false;\n        }\n        counter += 1;\n    }\n    true\n}\n```",
+          "decodeSeconds": 1.604332372,
+          "error": "<anon>:9:15: error[E0080]: evaluation panicked: assertion failed: !fits_window(11, 0, 10): evaluation of `_` failed here\nerror: aborting due to 1 previous error",
+          "firstToken": 0.901919125,
+          "passed": false,
+          "prompt": "Fill in this Rust code for a stable const fn. Answer with the complete function only. Use a simple efficient algorithm. Keep all data in integer variables. Prefer direct comparisons and if-else. For iteration, use an explicit mutable counter and a while loop. No arrays or library functions. Do not assign to arguments.\n\n// A buffer has capacity bytes. Return whether a read of length bytes starting at the zero-based offset fits completely. A zero-length read at the end is valid. An offset beyond the end is always invalid. Support all u32 values without overflow.\nconst fn fits_window(offset: u32, length: u32, capacity: u32) -> bool {",
+          "promptTokens": 169,
+          "reused": 89,
+          "seconds": 2.529074042,
+          "tokens": 69
+        }
+      ],
+      "checks": 10,
+      "name": "fits_window",
+      "requirement": "A buffer has capacity bytes. Return whether a read of length bytes starting at the zero-based offset fits completely. A zero-length read at the end is valid. An offset beyond the end is always invalid. Support all u32 values without overflow.",
+      "signature": "const fn fits_window(offset: u32, length: u32, capacity: u32) -> bool"
+    }
+  ],
+  "timestamp": 1797843696280,
+  "tokenLimit": 256,
+  "tps": 38.261522044372335
+}

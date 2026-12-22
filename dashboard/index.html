@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%236451e9'/%3E%3Cpath d='M20 4 7 20h9l-2 12 15-18H19z' fill='white'/%3E%3C/svg%3E">
+  <title>Benchmarks · PowerSale</title>
+  <style>
+    /*STYLES*/
+  </style>
+</head>
+
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a href="#coding" class="brand" aria-label="PowerSale benchmarks">
+        <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+          <path fill="#ab9aff" d="M10 3h22L19 16H3z" />
+          <path fill="#795aff" d="M3 16h16L6 30H0z" />
+          <path fill="#5944e6" d="M18 11h18L10 34l4-12H7z" />
+        </svg>
+        PowerSale
+      </a>
+      <nav aria-label="Dashboard">
+        <a href="#coding"><span data-icon="overview"></span>Benchmarks</a>
+        <a href="#assistant" hidden><span data-icon="spark"></span>Assistant</a>
+        <a href="#demo"><span data-icon="pulse"></span>Training</a>
+        <a href="#history"><span data-icon="history"></span>Run history</a>
+      </nav>
+      <div class="right">
+        <span id="connection" class="connection"></span>
+        <button id="theme" class="plain square" aria-label="Switch theme"></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="notice" role="status" hidden></div>
+    <div class="title-row">
+      <div>
+        <h1 id="heading"></h1>
+        <div class="meta" id="meta"></div>
+      </div>
+      <div class="actions">
+        <label class="select" id="pick"><span data-icon="calendar"></span><select id="date"
+            aria-label="Select a run"></select><span data-icon="down"></span></label>
+        <button id="export" type="button"><span data-icon="download"></span>Export</button>
+        <button id="run" class="primary" type="button"><span data-icon="play"></span>Run benchmark</button>
+        <button id="chat-new" type="button" hidden><span data-icon="plus"></span>New chat</button>
+      </div>
+    </div>
+    <div id="content"></div>
+    <section id="chat" class="card" aria-label="Coding assistant" hidden>
+      <div id="chat-scroll">
+        <div id="chat-start">
+          <span class="chat-mark" data-icon="spark"></span>
+          <h2>How can I help with your code?</h2>
+          <p>Ask a question, paste code or attach a Rust source file.</p>
+          <div class="chat-starters">
+            <button type="button" data-prompt="Explain ownership and borrowing in Rust with a short example.">
+              <span data-icon="layers"></span>Explain ownership
+            </button>
+            <button type="button" data-prompt="Write a Rust function that removes duplicates from a vector while preserving order.">
+              <span data-icon="code"></span>Write a function
+            </button>
+            <button type="button" data-prompt="Write Rust unit tests for this code, including edge cases.&#10;&#10;">
+              <span data-icon="check"></span>Add unit tests
+            </button>
+          </div>
+        </div>
+        <div id="chat-messages" role="log" aria-label="Conversation"></div>
+      </div>
+      <form id="chat-form" autocomplete="off">
+        <div id="chat-error" role="alert" hidden></div>
+        <div class="composer">
+          <div id="chat-attachment" hidden>
+            <span data-icon="code"></span>
+            <span id="chat-filename"></span>
+            <button type="button" class="plain square" id="chat-remove" aria-label="Remove attachment">
+              <span data-icon="close"></span>
+            </button>
+          </div>
+          <textarea rows="2" id="chat-input" aria-label="Message the coding assistant"
+            placeholder="Ask about your code…" spellcheck="false" autocomplete="off"></textarea>
+          <div class="split">
+            <input type="file" id="chat-file" accept=".rs" hidden>
+            <button type="button" class="plain" id="chat-attach" title="Attach one UTF-8 Rust file up to 32 KiB">
+              <span data-icon="attach"></span>Attach .rs
+            </button>
+            <span class="note">Shift + Enter for a new line</span>
+            <button class="primary" id="chat-send" type="submit" disabled>Send <span data-icon="up"></span></button>
+          </div>
+        </div>
+        <p class="foot note">Messages stay in this tab until you reload or start a new chat.</p>
+      </form>
+    </section>
+    <noscript>Enable JavaScript to explore the benchmark results.</noscript>
+  </main>
+  <div id="tooltip" role="tooltip" hidden></div>
+  <dialog id="panel" aria-labelledby="dialog-title"></dialog>
+  <div role="status" id="toast" hidden></div>
+  <script type="application/json" id="state">/*STATE*/</script>
+  <script>/*SCRIPT*/</script>
+</body>
+
+</html>
